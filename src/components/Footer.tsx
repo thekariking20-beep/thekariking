@@ -1,0 +1,162 @@
+import { Facebook, Instagram, Twitter, Youtube, Send, MapPin, Phone, Mail, ArrowUp } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+const quickLinks = [
+  { label: 'Home', to: '/' },
+  { label: 'About Us', to: '/about' },
+  { label: 'Gallery', to: '/gallery' },
+  { label: 'Our Story', to: '/founder' },
+  { label: 'Contact', to: '/contact' },
+];
+
+const legalLinks = [
+  { label: 'Privacy Policy', to: '/privacy-policy' },
+  { label: 'Terms & Conditions', to: '/terms-conditions' },
+];
+
+export const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <footer className="bg-gray-950 pt-20 pb-8 px-6 border-t border-white/5 relative">
+
+      {/* Scroll To Top Button */}
+      <button
+        onClick={scrollToTop}
+        className="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 bg-gradient-to-br from-red-600 to-red-800 rounded-full flex items-center justify-center text-white shadow-[0_4px_20px_rgba(220,38,38,0.4)] hover:scale-110 hover:shadow-[0_6px_30px_rgba(220,38,38,0.5)] transition-all duration-300 z-20"
+        aria-label="Scroll to top"
+      >
+        <ArrowUp size={20} />
+      </button>
+
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+
+          {/* Brand Column */}
+          <div className="flex flex-col gap-6">
+            <Link to="/" onClick={scrollToTop} className="flex items-center gap-3 group">
+              <img
+                src="/images/logo.png"
+                alt="Kari King Logo"
+                className="w-12 h-12 object-contain group-hover:scale-110 transition-transform duration-300"
+              />
+              <div className="flex flex-col">
+                <span className="text-xl font-black tracking-tighter leading-none text-white">KARI KING</span>
+                <span className="text-[10px] font-bold tracking-widest text-red-400">கறி கிங்</span>
+              </div>
+            </Link>
+
+            <p className="text-gray-400 text-sm font-medium leading-relaxed">
+              Premium organic meat and farm products from Tamil Nadu.
+              From our farms to your kitchen — with trust, tradition, and hygiene.
+            </p>
+
+            <div className="flex items-center gap-3">
+              {[
+                { Icon: Facebook, href: '#' },
+                { Icon: Instagram, href: '#' },
+                { Icon: Twitter, href: '#' },
+                { Icon: Youtube, href: '#' },
+              ].map(({ Icon, href }, i) => (
+                <a
+                  key={i}
+                  href={href}
+                  className="w-9 h-9 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-gray-400 hover:bg-red-600 hover:text-white hover:border-red-600 transition-all duration-300"
+                >
+                  <Icon size={16} />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div className="flex flex-col gap-6">
+            <h4 className="text-white font-black text-lg tracking-tight">Quick Links</h4>
+            <div className="flex flex-col gap-3">
+              {quickLinks.map((link) => (
+                <Link
+                  key={link.label}
+                  to={link.to}
+                  onClick={scrollToTop}
+                  className="text-gray-400 text-sm font-semibold hover:text-red-500 transition-colors duration-200 w-fit"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Contact Info */}
+          <div className="flex flex-col gap-6">
+            <h4 className="text-white font-black text-lg tracking-tight">Contact Us</h4>
+            <div className="flex flex-col gap-5">
+              <div className="flex items-start gap-3 text-gray-400 group">
+                <MapPin size={16} className="text-red-500 shrink-0 mt-0.5" />
+                <span className="text-sm font-medium group-hover:text-white transition-colors">
+                  Chinnabatakanapalli, Soolagiri TK, Krishnagiri - 635119
+                </span>
+              </div>
+              <a href="tel:+916380886374" className="flex items-center gap-3 text-gray-400 group">
+                <Phone size={16} className="text-green-500 shrink-0" />
+                <span className="text-sm font-medium group-hover:text-white transition-colors">
+                  +91 94427 35406 / 63808 86374
+                </span>
+              </a>
+              <a href="mailto:thekariking20@gmail.com" className="flex items-center gap-3 text-gray-400 group">
+                <Mail size={16} className="text-blue-400 shrink-0" />
+                <span className="text-sm font-medium group-hover:text-white transition-colors">
+                  thekariking20@gmail.com
+                </span>
+              </a>
+            </div>
+          </div>
+
+          {/* Newsletter */}
+          <div className="flex flex-col gap-6">
+            <h4 className="text-white font-black text-lg tracking-tight">Newsletter</h4>
+            <p className="text-gray-400 text-sm font-medium">
+              Subscribe to get special offers and farm updates.
+            </p>
+            <div className="relative">
+              <input
+                type="email"
+                placeholder="Your email address"
+                className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-sm font-medium text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-red-600/30 focus:border-red-600/40 transition-all"
+              />
+              <button className="absolute right-1.5 top-1.5 bottom-1.5 bg-red-600 text-white px-3.5 rounded-xl hover:bg-red-700 hover:scale-105 transition-all duration-300">
+                <Send size={16} />
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Divider */}
+        <div className="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent mb-8" />
+
+        {/* Bottom Bar */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm pb-20 md:pb-4">
+          <p className="text-gray-300 font-semibold">
+            © {currentYear} <span className="text-white font-bold">Kari King</span>. All Rights Reserved.
+          </p>
+          <div className="flex items-center gap-6">
+            {legalLinks.map((link) => (
+              <Link
+                key={link.label}
+                to={link.to}
+                onClick={scrollToTop}
+                className="text-gray-300 font-semibold hover:text-red-500 transition-colors duration-200 underline underline-offset-4 decoration-gray-600 hover:decoration-red-500"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};

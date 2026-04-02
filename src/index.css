@@ -1,0 +1,282 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-red: #CC0000;
+  --color-brand-red-dark: #8B0000;
+  --color-brand-green: #2E7D32;
+  --color-brand-yellow: #FFC107;
+  --color-brand-cream: #FFF8F0;
+  --color-brand-dark: #1A1A1A;
+  
+  --font-sans: "Poppins", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", "Noto Sans Tamil", sans-serif;
+}
+
+@layer base {
+  /* ─────────────────────────────────────────── 
+     GLOBAL RESETS & BASE
+     ───────────────────────────────────────────*/
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-tap-highlight-color: transparent; /* Remove blue tap highlight on mobile */
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    font-family: "Poppins", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #111827;
+    background-color: #FFF8F0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* ─────────────────────────────────────────── 
+     RESPONSIVE TYPOGRAPHY HIERARCHY
+     ───────────────────────────────────────────*/
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Poppins", "Noto Sans Tamil", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: #111111;
+  }
+
+  /* Mobile-first sizes → scale up on desktop */
+  h1 { font-size: clamp(1.875rem, 5vw, 4rem); font-weight: 900; }
+  h2 { font-size: clamp(1.5rem, 4vw, 2.75rem); font-weight: 800; }
+  h3 { font-size: clamp(1.25rem, 3vw, 1.75rem); font-weight: 700; }
+  h4 { font-size: clamp(1.1rem, 2.5vw, 1.35rem); font-weight: 600; }
+
+  p {
+    color: #374151;
+    line-height: 1.75;
+    font-size: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    p { font-size: 1.125rem; }
+  }
+
+  a {
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+}
+
+/* ─────────────────────────────────────────── 
+   TOUCH-FRIENDLY BASE
+   All interactive elements get a minimum 48px touch target
+   ───────────────────────────────────────────*/
+button, a, input, textarea, select {
+  min-height: 44px;
+}
+
+input, textarea, select {
+  font-size: 16px; /* Prevents iOS zoom on focus */
+}
+
+/* ─────────────────────────────────────────── 
+   REUSABLE COMPONENTS
+   ───────────────────────────────────────────*/
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #CC0000, #ff4444, #FFC107);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-green {
+  background: linear-gradient(135deg, #2E7D32, #4CAF50);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #CC0000, #8B0000);
+  color: white;
+  padding: 0.875rem 1.75rem;
+  border-radius: 9999px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 8px 32px rgba(204, 0, 0, 0.35);
+  min-height: 48px;
+}
+
+@media (min-width: 768px) {
+  .btn-primary {
+    padding: 1rem 2rem;
+  }
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 40px rgba(204, 0, 0, 0.5);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #2E7D32, #1B5E20);
+  color: white;
+  padding: 0.875rem 1.75rem;
+  border-radius: 9999px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 8px 32px rgba(46, 125, 50, 0.35);
+  min-height: 48px;
+}
+
+@media (min-width: 768px) {
+  .btn-secondary {
+    padding: 1rem 2rem;
+  }
+}
+
+.btn-secondary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 40px rgba(46, 125, 50, 0.5);
+}
+
+.card-hover {
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px -12px rgba(139, 0, 0, 0.18);
+}
+
+/* Disable hover transforms on touch devices for better performance */
+@media (hover: none) {
+  .card-hover:hover {
+    transform: none;
+  }
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    transform: none;
+  }
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* ─────────────────────────────────────────── 
+   SECTION TYPOGRAPHY UTILITIES
+   ───────────────────────────────────────────*/
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #CC0000;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #111111;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #4B5563;
+  line-height: 1.75;
+  max-width: 42ch;
+}
+
+@media (min-width: 768px) {
+  .section-subtitle {
+    font-size: 1.1rem;
+  }
+}
+
+/* ─────────────────────────────────────────── 
+   UTILITIES
+   ───────────────────────────────────────────*/
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─────────────────────────────────────────── 
+   RESPONSIVE SPACING UTILITIES
+   ───────────────────────────────────────────*/
+.section-padding {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
