@@ -40,7 +40,7 @@ export const FounderSection = () => {
               <img
                 src="/images/founder.png"
                 alt="Founder of Kari King"
-                className="w-full h-full object-cover object-top group-hover/photo:scale-110 transition-transform duration-1000 ease-out"
+                className="w-full h-full object-cover object-[center_30%] group-hover/photo:scale-110 transition-transform duration-1000 ease-out"
               />
               {/* Subtle bottom gradient */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
