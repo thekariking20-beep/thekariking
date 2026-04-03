@@ -70,8 +70,7 @@ export default function Founder() {
             transition={{ duration: 0.8, delay: 0.1 }}
             className="group relative w-32 h-32 md:w-40 md:h-40 mx-auto mb-10 rounded-full bg-gradient-to-br from-red-800 to-red-950 border-4 border-red-700/30 flex items-center justify-center shadow-[0_0_60px_rgba(139,0,0,0.4)] hover:border-yellow-400/80 hover:shadow-[0_0_100px_rgba(250,204,21,0.4)] hover:scale-110 hover:-translate-y-2 transition-all duration-500 cursor-pointer overflow-hidden"
           >
-            {/* The image (when you upload it) will go here. Example: <img src="/images/founder.jpg" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" /> */}
-            <span className="text-5xl md:text-6xl group-hover:scale-125 transition-transform duration-500">👑</span>
+            <img src="/images/founder.png" alt="Founder of Kari King" className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-700" />
           </motion.div>
 
           <motion.blockquote

@@ -57,15 +57,18 @@ export const Footer = () => {
 
             <div className="flex items-center gap-3">
               {[
-                { Icon: Facebook, href: '#' },
-                { Icon: Instagram, href: '#' },
-                { Icon: Twitter, href: '#' },
-                { Icon: Youtube, href: '#' },
-              ].map(({ Icon, href }, i) => (
+                { Icon: Facebook, href: 'https://www.facebook.com/thekariking', label: 'Facebook', color: 'hover:bg-[#1877F2] hover:border-[#1877F2]' },
+                { Icon: Instagram, href: 'https://www.instagram.com/karthick_tctu_president_?utm_source=qr', label: 'Instagram', color: 'hover:bg-gradient-to-br hover:from-[#E1306C] hover:to-[#F77737] hover:border-[#E1306C]' },
+                { Icon: Youtube, href: 'https://www.youtube.com/@thekariking', label: 'YouTube', color: 'hover:bg-[#FF0000] hover:border-[#FF0000]' },
+                { Icon: Twitter, href: 'https://www.facebook.com/thekariking', label: 'Meta / Facebook', color: 'hover:bg-[#0866FF] hover:border-[#0866FF]' },
+              ].map(({ Icon, href, label, color }, i) => (
                 <a
                   key={i}
                   href={href}
-                  className="w-9 h-9 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-gray-400 hover:bg-red-600 hover:text-white hover:border-red-600 transition-all duration-300"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className={`w-9 h-9 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-gray-400 hover:text-white transition-all duration-300 ${color}`}
                 >
                   <Icon size={16} />
                 </a>

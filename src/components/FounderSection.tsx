@@ -36,16 +36,16 @@ export const FounderSection = () => {
             <div className="absolute -inset-3 rounded-3xl bg-gradient-to-br from-red-700/30 to-yellow-500/10 blur-xl group-hover/photo:from-red-600/50 group-hover/photo:to-yellow-400/20 transition-all duration-700" />
 
             {/* Photo frame */}
-            <div className="relative w-64 sm:w-72 md:w-80 aspect-[3/4] rounded-3xl overflow-hidden border-2 border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.6)] group-hover/photo:border-red-600/30 group-hover/photo:shadow-[0_30px_100px_rgba(220,38,38,0.25)] transition-all duration-700">
+            <div className="relative w-64 sm:w-72 md:w-80 aspect-[3/4] rounded-3xl overflow-hidden border-2 border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.6)] group-hover/photo:border-red-600/30 group-hover/photo:shadow-[0_30px_100px_rgba(220,38,38,0.25)] transition-all duration-700 bg-gradient-to-br from-[#050505] to-red-950/40">
               <img
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop"
+                src="/images/founder.png"
                 alt="Founder of Kari King"
                 className="w-full h-full object-cover object-top group-hover/photo:scale-110 transition-transform duration-1000 ease-out"
               />
               {/* Subtle bottom gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
               {/* Red tint overlay on hover */}
-              <div className="absolute inset-0 bg-red-900/0 group-hover/photo:bg-red-900/10 transition-colors duration-700" />
+              <div className="absolute inset-0 bg-red-900/0 group-hover/photo:bg-red-900/10 transition-colors duration-700 pointer-events-none" />
 
               {/* Name badge */}
               <div className="absolute bottom-5 left-5 right-5">
