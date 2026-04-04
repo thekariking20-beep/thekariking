@@ -4,25 +4,26 @@ import { X } from 'lucide-react';
 
 const galleryItems = [
   // Chicken
-  { id: 1, src: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?q=80&w=800&auto=format&fit=crop', category: 'chicken', label: 'Fresh Chicken Cuts' },
-  { id: 2, src: 'https://images.unsplash.com/photo-1587593810167-a84920ea0781?q=80&w=800&auto=format&fit=crop', category: 'chicken', label: 'Country Chicken' },
-  { id: 3, src: 'https://images.unsplash.com/photo-1501200291289-c5a76c232e5f?q=80&w=800&auto=format&fit=crop', category: 'chicken', label: 'Free Range Hen' },
+  { id: 1, src: '/images/gallery/kozhi.png', category: 'chicken', label: 'Naatu Kozhi Cuts' },
+  { id: 2, src: '/images/raw_country_chicken.png', category: 'chicken', label: 'Country Chicken' },
   // Mutton
-  { id: 4, src: 'https://images.unsplash.com/photo-1603048297172-c92544798d5e?q=80&w=800&auto=format&fit=crop', category: 'mutton', label: 'Premium Goat Cuts' },
-  { id: 5, src: 'https://images.unsplash.com/photo-1602470520998-f4a52199a3d6?q=80&w=800&auto=format&fit=crop', category: 'mutton', label: 'Fresh Mutton' },
+  { id: 3, src: '/images/gallery/mutton.png', category: 'mutton', label: 'Naatu Mutton Cuts' },
+  { id: 4, src: '/images/raw_goat_meat.png', category: 'mutton', label: 'Premium Goat Meat' },
   // Fish
-  { id: 6, src: 'https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?q=80&w=800&auto=format&fit=crop', category: 'fish', label: 'River Fish' },
-  { id: 7, src: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=800&auto=format&fit=crop', category: 'fish', label: 'Fresh Catch of the Day' },
-  { id: 8, src: 'https://images.unsplash.com/photo-1498654200943-1088dd4438ae?q=80&w=800&auto=format&fit=crop', category: 'fish', label: 'Ocean Fresh' },
+  { id: 5, src: '/images/gallery/fish.png', category: 'fish', label: 'Fresh Catch Scale Fish' },
+  { id: 6, src: '/images/raw_fish_flesh.png', category: 'fish', label: 'Raw Fish Flesh' },
   // Crab
-  { id: 9, src: 'https://images.unsplash.com/photo-1559742811-822873691df8?q=80&w=800&auto=format&fit=crop', category: 'crab', label: 'Live Nandu' },
-  { id: 10, src: 'https://images.unsplash.com/photo-1510130113356-d26bb6e20365?q=80&w=800&auto=format&fit=crop', category: 'crab', label: 'Fresh Crab' },
+  { id: 7, src: '/images/gallery/crab.png', category: 'crab', label: 'Live Nandu' },
+  { id: 8, src: '/images/raw_live_crab.png', category: 'crab', label: 'Fresh Wild Crab' },
   // Eggs
-  { id: 11, src: 'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?q=80&w=800&auto=format&fit=crop', category: 'eggs', label: 'Organic Farm Eggs' },
-  { id: 12, src: 'https://images.unsplash.com/photo-1569288052389-dac9b0ac9eac?q=80&w=800&auto=format&fit=crop', category: 'eggs', label: 'Country Eggs' },
+  { id: 9, src: '/images/gallery/eggs.png', category: 'eggs', label: 'Naatu Muttai' },
+  { id: 10, src: '/images/raw_organic_eggs.png', category: 'eggs', label: 'Brown Country Eggs' },
+  // Exotic
+  { id: 11, src: '/images/gallery/rabbit.png', category: 'exotic', label: 'Fresh Rabbit Meat' },
+  { id: 12, src: '/images/gallery/quail.png', category: 'exotic', label: 'Dressed Kadai (Quail)' }
 ];
 
-const categories = ['All', 'Chicken', 'Mutton', 'Fish', 'Crab', 'Eggs'];
+const categories = ['All', 'Chicken', 'Mutton', 'Fish', 'Crab', 'Eggs', 'Exotic'];
 
 import React from 'react';
 
@@ -73,6 +74,31 @@ export default function Gallery() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="w-24 h-1 bg-gradient-to-r from-red-600 to-yellow-500 mx-auto mt-6 rounded-full origin-left"
           />
+        </div>
+      </div>
+
+      {/* ── CSS Rotated Trust Banner ── */}
+      <div className="w-full max-w-screen-lg mx-auto px-4 sm:px-6 py-10 flex justify-center">
+        {/* Parent establishes the target horizontal aspect ratio */}
+        <div 
+          className="relative w-full rounded-[1xl] md:rounded-[2rem] shadow-[0_0_50px_rgba(220,38,38,0.12)] border border-white/10 group cursor-pointer bg-white/5 flex items-center justify-center overflow-hidden"
+          style={{ aspectRatio: '1024/318' }}
+          onClick={() => setLightboxImage('/images/gallery/brochure.jpg')}
+        >
+          {/* Square aspect-ratio hack based on 100% width to grant the image rotation space */}
+          <div className="absolute w-[100%] aspect-square flex items-center justify-center">
+            <motion.img 
+              src="/images/gallery/brochure.jpg" 
+              alt="Premium Promotional Banner"
+              initial={{ rotate: 10, scale: 0.7, opacity: 0 }}
+              animate={{ rotate: 90, scale: 1, opacity: 1 }}
+              transition={{ duration: 1.2, type: 'spring', bounce: 0.4 }}
+              className="w-full h-full object-contain origin-center transition-all duration-700 group-hover:scale-[1.03]"
+            />
+          </div>
+          
+          {/* Subtle shine overlay */}
+          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-10" />
         </div>
       </div>
 

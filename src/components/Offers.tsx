@@ -12,7 +12,7 @@ export const Offers = () => {
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="relative bg-brand-red rounded-[3rem] p-10 md:p-12 text-white overflow-hidden group hover:shadow-[0_20px_50px_rgba(220,38,38,0.5)] hover:-translate-y-2 transition-all duration-500"
+            className="relative bg-gradient-to-br from-sky-500 to-blue-600 rounded-[3rem] p-10 md:p-12 text-white overflow-hidden group hover:shadow-[0_20px_50px_rgba(59,130,246,0.5)] hover:-translate-y-2 transition-all duration-500"
           >
             <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -z-10 translate-x-1/2 -translate-y-1/2 group-hover:scale-150 transition-transform duration-700" />
             <div className="absolute bottom-0 left-0 w-48 h-48 bg-black/10 rounded-full blur-2xl -z-10 -translate-x-1/2 translate-y-1/2" />
@@ -52,7 +52,7 @@ export const Offers = () => {
                 href="https://app.kariking.in/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-white text-brand-red px-8 py-4 rounded-2xl font-black flex items-center gap-3 w-fit hover:scale-105 transition-transform mt-auto"
+                className="bg-white text-blue-600 px-8 py-4 rounded-2xl font-black flex items-center gap-3 w-fit hover:scale-105 transition-transform mt-auto"
               >
                 <span>Claim Now</span>
                 <ArrowRight size={20} />

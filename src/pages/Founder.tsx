@@ -78,12 +78,12 @@ export default function Founder() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.3 }}
           >
-            <p className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-white leading-[1.15] tracking-tight italic">
-              "I built Kari King to bring
+            <p className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-white leading-[1.15] tracking-tight italic max-w-4xl mx-auto drop-shadow-xl">
+              "Health starts with what you eat.
               <br className="hidden md:block" />
-              <span className="text-gradient"> real food</span> back to
+              We deliver <span className="text-gradient">clean, trusted food</span>
               <br className="hidden md:block" />
-              our people."
+              for a better life."
             </p>
           </motion.blockquote>
 
@@ -91,10 +91,32 @@ export default function Founder() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.6 }}
-            className="mt-6 md:mt-8 text-gray-300 text-base md:text-lg font-semibold tracking-wider uppercase"
+            className="mt-6 md:mt-8 text-gray-300 text-base md:text-lg font-bold tracking-[0.2em] uppercase"
           >
             — Founder, Kari King
           </motion.p>
+
+          {/* ── Premium Trust Badges ── */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="mt-10 md:mt-12 flex flex-wrap items-center justify-center gap-3 md:gap-5"
+          >
+            {['100% Country Meat', 'No Broiler', 'Fresh Cut Daily'].map((badge, idx) => (
+              <div 
+                key={idx} 
+                className="flex items-center gap-2.5 bg-black/40 backdrop-blur-md border border-white/10 px-5 py-2.5 rounded-full shadow-[0_4px_20px_rgba(220,38,38,0.15)] hover:border-red-500/50 hover:bg-white/10 transition-colors duration-300 cursor-default"
+              >
+                <div className="w-5 h-5 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center shadow-inner">
+                  <svg className="w-3 h-3 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={4}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <span className="text-white text-xs md:text-sm font-bold tracking-wider uppercase">{badge}</span>
+              </div>
+            ))}
+          </motion.div>
         </div>
       </div>
 

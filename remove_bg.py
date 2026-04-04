@@ -2,8 +2,8 @@ import sys
 import rembg
 import os
 
-input_path = r'c:\Users\Ragu\Downloads\kariking-main\kariking-main\public\images\founder.jpeg'
-output_path = r'c:\Users\Ragu\Downloads\kariking-main\kariking-main\public\images\founder.png'
+input_path = sys.argv[1]
+output_path = sys.argv[2]
 
 print("Loading founder image...")
 with open(input_path, 'rb') as i:
