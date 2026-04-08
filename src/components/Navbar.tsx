@@ -88,7 +88,7 @@ export const Navbar = () => {
           {/* Founder Avatar */}
           <Link 
             to="/founder" 
-            className="hidden sm:flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-full border border-white/20 overflow-hidden hover:border-yellow-400 hover:scale-105 transition-all cursor-pointer shrink-0 bg-white/10"
+            className="flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-full border border-white/20 overflow-hidden hover:border-yellow-400 hover:scale-105 transition-all cursor-pointer shrink-0 bg-white/10"
             title="Our Story"
           >
             <img 
