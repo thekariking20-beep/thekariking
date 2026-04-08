@@ -1,7 +1,10 @@
 import { motion } from 'motion/react';
 import { Gift, Zap, ArrowRight, Sparkles, Clock, Coins, Timer, Star } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export const Offers = () => {
+  const { t } = useTranslation();
+
   return (
     <section className="py-24 px-6 relative overflow-hidden">
       <div className="max-w-7xl mx-auto">
@@ -22,7 +25,7 @@ export const Offers = () => {
               <div className="flex items-center gap-2 flex-wrap">
                 <div className="flex items-center gap-2 bg-white/20 w-fit px-4 py-2 rounded-full backdrop-blur-md border border-white/20">
                   <Gift size={18} />
-                  <span className="text-xs font-black tracking-widest uppercase">Special Offer</span>
+                  <span className="text-xs font-black tracking-widest uppercase">{t('offers.specialOffer')}</span>
                 </div>
               </div>
 
@@ -30,13 +33,13 @@ export const Offers = () => {
               <div className="bg-white/10 border border-white/20 rounded-2xl p-5 backdrop-blur-sm group-hover:bg-white/20 group-hover:border-yellow-400/50 group-hover:shadow-[0_0_30px_rgba(250,204,21,0.25)] group-hover:scale-[1.02] transition-all duration-500">
                 <div className="flex items-center gap-2 mb-3">
                   <Timer size={16} className="text-yellow-300" />
-                  <span className="text-yellow-300 font-black text-xs tracking-widest uppercase">🔥 Launch Offer — First 5 Days</span>
+                  <span className="text-yellow-300 font-black text-xs tracking-widest uppercase">{t('offers.launchBadge1')}</span>
                 </div>
                 <h3 className="text-3xl md:text-5xl font-black leading-tight tracking-tighter">
-                  Flat 50% OFF
+                  {t('offers.fiftyOff')}
                 </h3>
                 <p className="text-sm text-white/70 font-semibold mt-2">
-                  Use code <span className="font-black text-white bg-white/20 px-3 py-1 rounded-lg">KARIKING50</span> at checkout.
+                  {t('offers.useCode')} <span className="font-black text-white bg-white/20 px-3 py-1 rounded-lg">KARIKING50</span> {t('offers.checkout')}
                 </p>
               </div>
 
@@ -44,7 +47,7 @@ export const Offers = () => {
               <div className="flex items-start gap-3 opacity-80">
                 <Clock size={16} className="text-white/60 mt-0.5 shrink-0" />
                 <p className="text-sm text-white/70 font-medium">
-                  After launch: <span className="text-white font-bold">Flat 20% OFF</span> on your first order with code <span className="font-bold text-white bg-white/15 px-2 py-0.5 rounded-lg">KARIKING20</span>
+                  {t('offers.afterLaunch1')} <span className="text-white font-bold">{t('offers.twentyOff')}</span> {t('offers.onFirstOrder')} <span className="font-bold text-white bg-white/15 px-2 py-0.5 rounded-lg">KARIKING20</span>
                 </p>
               </div>
 
@@ -54,7 +57,7 @@ export const Offers = () => {
                 rel="noopener noreferrer"
                 className="bg-white text-blue-600 px-8 py-4 rounded-2xl font-black flex items-center gap-3 w-fit hover:scale-105 transition-transform mt-auto"
               >
-                <span>Claim Now</span>
+                <span>{t('offers.claimNow')}</span>
                 <ArrowRight size={20} />
               </a>
             </div>
@@ -74,20 +77,20 @@ export const Offers = () => {
               {/* Badge */}
               <div className="flex items-center gap-2 bg-white/20 w-fit px-4 py-2 rounded-full backdrop-blur-md border border-white/20">
                 <Zap size={18} />
-                <span className="text-xs font-black tracking-widest uppercase">Refer & Earn</span>
+                <span className="text-xs font-black tracking-widest uppercase">{t('offers.referEarn')}</span>
               </div>
 
               {/* Launch Offer — 10 coins */}
               <div className="bg-white/10 border border-white/20 rounded-2xl p-5 backdrop-blur-sm group-hover:bg-white/20 group-hover:border-yellow-400/50 group-hover:shadow-[0_0_30px_rgba(250,204,21,0.25)] group-hover:scale-[1.02] transition-all duration-500">
                 <div className="flex items-center gap-2 mb-3">
                   <Star size={16} className="text-yellow-300" />
-                  <span className="text-yellow-300 font-black text-xs tracking-widest uppercase">🚀 Launch Offer — First 5 Days</span>
+                  <span className="text-yellow-300 font-black text-xs tracking-widest uppercase">{t('offers.launchBadge2')}</span>
                 </div>
                 <h3 className="text-3xl md:text-5xl font-black leading-tight tracking-tighter">
-                  Earn 10 Coins
+                  {t('offers.earn10Coins')}
                 </h3>
                 <p className="text-sm text-white/70 font-semibold mt-2">
-                  Per referral · 1 coin = <span className="text-yellow-300 font-black">₹20</span> · That's <span className="text-white font-black">₹200</span> per refer!
+                  {t('offers.coinMath')}
                 </p>
               </div>
 
@@ -95,12 +98,12 @@ export const Offers = () => {
               <div className="flex items-start gap-3 opacity-80">
                 <Coins size={16} className="text-white/60 mt-0.5 shrink-0" />
                 <p className="text-sm text-white/70 font-medium">
-                  After launch: Earn <span className="text-white font-bold">5 Coins</span> per referral (₹100 value)
+                  {t('offers.afterLaunch2')}
                 </p>
               </div>
 
               <p className="text-sm text-white/60 font-medium">
-                Invite your friends & family to the Kari King community and earn rewards on every successful referral.
+                {t('offers.referSub')}
               </p>
 
               <a 
@@ -109,7 +112,7 @@ export const Offers = () => {
                 rel="noopener noreferrer"
                 className="bg-white text-brand-green px-8 py-4 rounded-2xl font-black flex items-center gap-3 w-fit hover:scale-105 transition-transform mt-auto"
               >
-                <span>Refer Now</span>
+                <span>{t('offers.referNow')}</span>
                 <Sparkles size={20} />
               </a>
             </div>

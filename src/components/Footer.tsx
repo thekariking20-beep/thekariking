@@ -1,21 +1,23 @@
 import { Facebook, Instagram, Twitter, Youtube, Send, MapPin, Phone, Mail, ArrowUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
-const quickLinks = [
-  { label: 'Home', to: '/' },
-  { label: 'About Us', to: '/about' },
-  { label: 'Gallery', to: '/gallery' },
-  { label: 'Our Story', to: '/founder' },
-  { label: 'Contact', to: '/contact' },
-];
-
-const legalLinks = [
-  { label: 'Privacy Policy', to: '/privacy-policy' },
-  { label: 'Terms & Conditions', to: '/terms-conditions' },
-];
+import { useTranslation } from 'react-i18next';
 
 export const Footer = () => {
+  const { t } = useTranslation();
   const currentYear = new Date().getFullYear();
+
+  const quickLinks = [
+    { label: t('nav.home'), to: '/' },
+    { label: t('nav.about'), to: '/about' },
+    { label: t('nav.gallery'), to: '/gallery' },
+    { label: t('nav.story'), to: '/founder' },
+    { label: t('nav.contact'), to: '/contact' },
+  ];
+
+  const legalLinks = [
+    { label: t('footer.legal.privacy'), to: '/privacy-policy' },
+    { label: t('footer.legal.terms'), to: '/terms-conditions' },
+  ];
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -51,8 +53,7 @@ export const Footer = () => {
             </Link>
 
             <p className="text-gray-400 text-sm font-medium leading-relaxed">
-              Premium organic meat and farm products from Tamil Nadu.
-              From our farms to your kitchen — with trust, tradition, and hygiene.
+              {t('footer.desc')}
             </p>
 
             <div className="flex items-center gap-3">
@@ -78,7 +79,7 @@ export const Footer = () => {
 
           {/* Quick Links */}
           <div className="flex flex-col gap-6">
-            <h4 className="text-white font-black text-lg tracking-tight">Quick Links</h4>
+            <h4 className="text-white font-black text-lg tracking-tight">{t('footer.quickLinks')}</h4>
             <div className="flex flex-col gap-3">
               {quickLinks.map((link) => (
                 <Link
@@ -95,7 +96,7 @@ export const Footer = () => {
 
           {/* Contact Info */}
           <div className="flex flex-col gap-6">
-            <h4 className="text-white font-black text-lg tracking-tight">Contact Us</h4>
+            <h4 className="text-white font-black text-lg tracking-tight">{t('footer.contactUs')}</h4>
             <div className="flex flex-col gap-5">
               <div className="flex items-start gap-3 text-gray-400 group">
                 <MapPin size={16} className="text-red-500 shrink-0 mt-0.5" />
@@ -120,14 +121,14 @@ export const Footer = () => {
 
           {/* Newsletter */}
           <div className="flex flex-col gap-6">
-            <h4 className="text-white font-black text-lg tracking-tight">Newsletter</h4>
+            <h4 className="text-white font-black text-lg tracking-tight">{t('footer.newsletter')}</h4>
             <p className="text-gray-400 text-sm font-medium">
-              Subscribe to get special offers and farm updates.
+              {t('footer.newsletterSub')}
             </p>
             <div className="relative">
               <input
                 type="email"
-                placeholder="Your email address"
+                placeholder={t('footer.emailPlaceholder') as string}
                 className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-sm font-medium text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-red-600/30 focus:border-red-600/40 transition-all"
               />
               <button className="absolute right-1.5 top-1.5 bottom-1.5 bg-red-600 text-white px-3.5 rounded-xl hover:bg-red-700 hover:scale-105 transition-all duration-300">
@@ -144,7 +145,7 @@ export const Footer = () => {
         {/* Bottom Bar */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm pb-20 md:pb-4">
           <p className="text-gray-300 font-semibold">
-            © {currentYear} <span className="text-white font-bold">Kari King</span>. All Rights Reserved.
+            © {currentYear} <span className="text-white font-bold">Kari King</span>. {t('footer.rights')}
           </p>
           <div className="flex items-center gap-6">
             {legalLinks.map((link) => (

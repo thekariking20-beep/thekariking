@@ -1,7 +1,10 @@
 import { motion } from 'motion/react';
 import { Apple, Play, Smartphone, CheckCircle2, Star, Menu } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export const AppDownload = () => {
+  const { t } = useTranslation();
+
   return (
     <section className="py-16 md:py-20 px-4 md:px-6 bg-brand-cream/50 overflow-hidden">
       <div className="max-w-6xl mx-auto">
@@ -19,19 +22,18 @@ export const AppDownload = () => {
               className="flex flex-col gap-6 md:gap-8"
             >
               <div className="flex flex-col gap-3">
-                <span className="text-brand-green font-black tracking-widest uppercase text-xs">Mobile App</span>
+                <span className="text-brand-green font-black tracking-widest uppercase text-xs">{t('appDownload.tag')}</span>
                 <h2 className="text-3xl md:text-5xl lg:text-6xl font-black text-white leading-[1.1] tracking-tight">
-                  Freshness in <br />
-                  <span className="text-brand-red">Your Pocket</span>
+                  {t('appDownload.title1')} <br />
+                  <span className="text-brand-red">{t('appDownload.title2')}</span>
                 </h2>
               </div>
 
               <div className="flex flex-col gap-4">
                 {[
-                  'Real-time order tracking',
-                  'Exclusive app-only discounts',
-                  'One-tap repeat orders',
-                  'Personalized recommendations',
+                  t('appDownload.feature1'),
+                  t('appDownload.feature2'),
+                  t('appDownload.feature3'),
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-3 group">
                     <div className="w-6 h-6 flex-none bg-brand-green/20 rounded-md flex items-center justify-center text-brand-green group-hover:bg-brand-green group-hover:text-white transition-all">
@@ -50,7 +52,7 @@ export const AppDownload = () => {
                   <Apple size={22} fill="currentColor" />
                   <div className="flex flex-col items-start leading-none opacity-50">
                     <span className="text-[10px] font-bold">Download on the</span>
-                    <span className="text-base">App Store</span>
+                    <span className="text-base">{t('appDownload.appStore')}</span>
                   </div>
                 </button>
                 <button className="relative bg-white text-brand-dark px-6 py-3 rounded-xl font-black flex items-center gap-3 hover:scale-105 transition-transform active:scale-95 shadow-xl disabled:opacity-80 disabled:cursor-not-allowed">
@@ -60,7 +62,7 @@ export const AppDownload = () => {
                   <Play size={22} fill="currentColor" />
                   <div className="flex flex-col items-start leading-none opacity-50">
                     <span className="text-[10px] font-bold">Get it on</span>
-                    <span className="text-base">Google Play</span>
+                    <span className="text-base">{t('appDownload.playStore')}</span>
                   </div>
                 </button>
               </div>

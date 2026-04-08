@@ -1,55 +1,18 @@
 import React, { useRef } from 'react';
 import { motion } from 'motion/react';
+import { useTranslation } from 'react-i18next';
 
 const categories = [
-  {
-    id: 1,
-    title: 'Country Chicken',
-    subtitle: 'Nattu Kozhi & Broiler',
-    image: '/images/raw_country_chicken.png',
-  },
-  {
-    id: 2,
-    title: 'Premium Mutton',
-    subtitle: 'Fresh Goat Cuts',
-    image: '/images/raw_goat_meat.png',
-  },
-  {
-    id: 3,
-    title: 'Fresh Catch Fish',
-    subtitle: 'Ocean & River',
-    image: '/images/raw_fish_flesh.png',
-  },
-  {
-    id: 4,
-    title: 'Live Crab',
-    subtitle: 'Fresh Nandu',
-    image: '/images/raw_live_crab.png',
-  },
-  {
-    id: 5,
-    title: 'Organic Eggs',
-    subtitle: 'Farm Fresh',
-    image: '/images/raw_organic_eggs.png',
-  },
-  {
-    id: 6,
-    title: 'Pure Milk',
-    subtitle: 'A2 Goat Milk',
-    image: '/images/raw_goat_milk.png',
-  },
-  {
-    id: 7,
-    title: 'Rabbit Meat',
-    subtitle: 'Premium Niche',
-    image: '/images/raw_rabbit_meat.png',
-  },
-  {
-    id: 8,
-    title: 'Kadai (Quail)',
-    subtitle: 'Tender Quail',
-    image: '/images/raw_quail.png',
-  },
+  { id: 1, image: '/images/roaster.jpg' },
+  { id: 2, image: '/images/mutton_meat.png' },
+  { id: 3, image: '/images/fish.jpg' },
+  { id: 4, image: '/images/crabs.jpg' },
+  { id: 5, image: '/images/Egg.jpeg' },
+  { id: 6, image: '/images/fresh_milk.png' },
+  { id: 7, image: '/images/kadaknath_chicken_meat.jpg' },
+  { id: 8, image: '/images/duck.jpg' },
+  { id: 9, image: '/images/quail_eggs.jpg' },
+  { id: 10, image: '/images/rabits.jpg' },
 ];
 
 // Duplicate for seamless infinite loop
@@ -57,10 +20,9 @@ const doubled = [...categories, ...categories];
 
 const CARD_W = 260;  // px — card width
 const GAP    = 20;   // px — gap between cards
-// Total width of one full set = (CARD_W + GAP) * categories.length
 const STRIP_W = (CARD_W + GAP) * categories.length;
 
-const Card = ({ item, href }: { item: typeof categories[0]; href: string; key?: string }) => (
+const Card = ({ item, href, t }: { item: typeof categories[0]; href: string; t: any; key?: string }) => (
   <a
     href={href}
     target="_blank"
@@ -81,16 +43,16 @@ const Card = ({ item, href }: { item: typeof categories[0]; href: string; key?: 
     {/* Text */}
     <div className="absolute bottom-0 left-0 right-0 p-5">
       <span className="block text-yellow-400 text-[10px] font-bold tracking-[0.2em] uppercase mb-1 drop-shadow">
-        {item.subtitle}
+        {t(`categories.c${item.id}_sub`)}
       </span>
       <h3 className="text-white font-black text-lg leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-        {item.title}
+        {t(`categories.c${item.id}_title`)}
       </h3>
     </div>
     {/* Order tag */}
     <div className="absolute top-4 right-4 bg-white/10 backdrop-blur-sm rounded-full px-2.5 py-1 
       opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-white/20">
-      <span className="text-white text-[10px] font-semibold">Order →</span>
+      <span className="text-white text-[10px] font-semibold">{t('menu.orderTag')}</span>
     </div>
   </a>
 );
@@ -98,6 +60,7 @@ const Card = ({ item, href }: { item: typeof categories[0]; href: string; key?: 
 export const MenuScroll = () => {
   const APP_URL = "https://app.kariking.in/";
   const trackRef = useRef<HTMLDivElement>(null);
+  const { t } = useTranslation();
 
   return (
     <section className="relative w-full bg-[#FAFAEE] py-12 md:py-16 overflow-hidden">
@@ -125,18 +88,17 @@ export const MenuScroll = () => {
         transition={{ duration: 0.7, ease: 'easeOut' }}
         className="text-center px-5 mb-10 md:mb-12"
       >
-        <p className="text-red-700 font-bold text-xs tracking-[0.3em] uppercase mb-3">Our Menu</p>
+        <p className="text-red-700 font-bold text-xs tracking-[0.3em] uppercase mb-3">{t('menu.header')}</p>
         <h2 className="font-display font-black text-3xl md:text-5xl text-gray-900 tracking-tight leading-[1.1]">
-          Our Premium <span className="text-red-700">Selections.</span>
+          {t('menu.title1')} <span className="text-red-700">{t('menu.title2')}</span>
         </h2>
         <p className="mt-3 text-sm md:text-base text-gray-600 font-medium max-w-xl mx-auto">
-          Handpicked, farm-fresh, and processed with ultimate hygiene. Tap any card to order.
+          {t('menu.sub')}
         </p>
       </motion.div>
 
       {/* ── Infinite Auto-Scroll Track ── */}
       <div className="relative">
-        {/* Edge fade */}
         <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 md:w-28 z-10
           bg-gradient-to-r from-[#FAFAEE] to-transparent" />
         <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 md:w-28 z-10
@@ -149,7 +111,7 @@ export const MenuScroll = () => {
             style={{ gap: GAP, width: STRIP_W * 2 }}
           >
             {doubled.map((item, i) => (
-              <Card key={`${item.id}-${i}`} item={item} href={APP_URL} />
+              <Card key={`${item.id}-${i}`} item={item} href={APP_URL} t={t} />
             ))}
           </div>
         </div>
@@ -177,7 +139,7 @@ export const MenuScroll = () => {
             <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
             <line x1="12" y1="18" x2="12.01" y2="18" />
           </svg>
-          Order via App
+          {t('menu.cta')}
         </a>
       </motion.div>
     </section>

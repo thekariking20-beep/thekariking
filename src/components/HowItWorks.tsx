@@ -1,42 +1,44 @@
 import { motion } from 'motion/react';
 import { MousePointerClick, ShoppingCart, Truck, ArrowRight } from 'lucide-react';
-
-const steps = [
-  {
-    icon: MousePointerClick,
-    title: 'Select Products',
-    tamil: 'பொருட்களைத் தேர்ந்தெடுக்கவும்',
-    description: 'Browse our wide range of organic meat and fresh farm products.',
-    color: 'bg-brand-red/10 text-brand-red',
-  },
-  {
-    icon: ShoppingCart,
-    title: 'Add to Cart',
-    tamil: 'கூடையில் சேர்க்கவும்',
-    description: 'Choose your preferred weight and add items to your shopping cart.',
-    color: 'bg-brand-green/10 text-brand-green',
-  },
-  {
-    icon: Truck,
-    title: 'Fast Delivery',
-    tamil: 'வேகமான விநியோகம்',
-    description: 'Get your order delivered fresh to your doorstep within hours.',
-    color: 'bg-blue-500/10 text-blue-500',
-  },
-];
+import { useTranslation } from 'react-i18next';
 
 export const HowItWorks = () => {
+  const { t } = useTranslation();
+
+  const steps = [
+    {
+      icon: MousePointerClick,
+      title: t('howItWorks.s1_title'),
+      tamil: t('howItWorks.s1_tamil'),
+      description: t('howItWorks.s1_desc'),
+      color: 'bg-brand-red/10 text-brand-red',
+    },
+    {
+      icon: ShoppingCart,
+      title: t('howItWorks.s2_title'),
+      tamil: t('howItWorks.s2_tamil'),
+      description: t('howItWorks.s2_desc'),
+      color: 'bg-brand-green/10 text-brand-green',
+    },
+    {
+      icon: Truck,
+      title: t('howItWorks.s3_title'),
+      tamil: t('howItWorks.s3_tamil'),
+      description: t('howItWorks.s3_desc'),
+      color: 'bg-blue-500/10 text-blue-500',
+    },
+  ];
+
   return (
     <section className="py-24 px-6 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col items-center text-center gap-6 mb-20">
-          <span className="text-brand-green font-black tracking-widest uppercase text-sm">Simple Process</span>
+          <span className="text-brand-green font-black tracking-widest uppercase text-sm">{t('howItWorks.tag')}</span>
           <h2 className="text-4xl md:text-6xl font-black text-brand-dark leading-tight">
-            How It <span className="text-gradient">Works</span>
+            {t('howItWorks.title1')} <span className="text-gradient">{t('howItWorks.title2')}</span>
           </h2>
           <p className="text-lg text-brand-dark/60 max-w-2xl font-medium">
-            Getting fresh, organic farm products has never been easier. 
-            Follow these three simple steps to get started.
+            {t('howItWorks.desc')}
           </p>
         </div>
 

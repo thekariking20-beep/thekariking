@@ -1,50 +1,48 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
-
-const milestones = [
-  {
-    year: '2019',
-    title: 'Village Roots',
-    emoji: '🏡',
-    description:
-      'It all started in a small village near Madurai. Growing up watching my family raise goats and chickens the traditional way — free-roaming, naturally fed, with respect for every living being. That was real food. That was home.',
-  },
-  {
-    year: '2020',
-    title: 'The Problem',
-    emoji: '⚠️',
-    description:
-      'Moving to the city opened my eyes. The meat in modern markets was unrecognizable — pumped with water, laced with chemicals, sourced from overcrowded factories. The taste was gone. The trust was broken. Families were eating poison without knowing it.',
-  },
-  {
-    year: '2021',
-    title: 'The Vision',
-    emoji: '💡',
-    description:
-      'I made a decision: bring village-quality meat to the city. Pure, organic, and honest. No shortcuts. No chemicals. Just real food from real farms. That vision became Kari King — கறி கிங்.',
-  },
-  {
-    year: '2022',
-    title: 'The Journey',
-    emoji: '🔥',
-    description:
-      'The early days were brutal. Convincing farmers to partner, building cold-chain logistics with no funding, fighting established suppliers. We failed. We adapted. We kept going. Every rejection made the brand stronger.',
-  },
-  {
-    year: 'Today',
-    title: 'Serving Families',
-    emoji: '👨‍👩‍👧‍👦',
-    description:
-      'Today, Kari King serves over 5,000 families across Krishnagiri and its surrounding regions with farm-fresh, 100% organic meat. Every order carries our promise — the same quality I would feed my own family. This is just the beginning.',
-  },
-];
-
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 export default function Founder() {
+  const { t } = useTranslation();
+
   React.useEffect(() => {
     document.title = "Our Founder – Kari King";
   }, []);
+
+  const milestones = [
+    {
+      year: '2019',
+      title: t('founder.m1_title'),
+      emoji: '🏡',
+      description: t('founder.m1_desc'),
+    },
+    {
+      year: '2020',
+      title: t('founder.m2_title'),
+      emoji: '⚠️',
+      description: t('founder.m2_desc'),
+    },
+    {
+      year: '2021',
+      title: t('founder.m3_title'),
+      emoji: '💡',
+      description: t('founder.m3_desc'),
+    },
+    {
+      year: '2022',
+      title: t('founder.m4_title'),
+      emoji: '🔥',
+      description: t('founder.m4_desc'),
+    },
+    {
+      year: t('founder.m5_year'),
+      title: t('founder.m5_title'),
+      emoji: '👨‍👩‍👧‍👦',
+      description: t('founder.m5_desc'),
+    },
+  ];
+
   return (
     <section className="min-h-screen bg-black">
       {/* ── Cinematic Hero ── */}
@@ -60,7 +58,7 @@ export default function Founder() {
             transition={{ duration: 0.6 }}
             className="text-yellow-400 font-bold text-sm tracking-[0.3em] uppercase mb-8"
           >
-            The Founder's Story
+            {t('founder.heroTag')}
           </motion.p>
 
           {/* Founder placeholder — user will update */}
@@ -79,11 +77,11 @@ export default function Founder() {
             transition={{ duration: 0.9, delay: 0.3 }}
           >
             <p className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-white leading-[1.15] tracking-tight italic max-w-4xl mx-auto drop-shadow-xl">
-              "Health starts with what you eat.
+              {t('founder.quote1')}
               <br className="hidden md:block" />
-              We deliver <span className="text-gradient">clean, trusted food</span>
+              {t('founder.quote2')}<span className="text-gradient">{t('founder.quote3_bold')}</span>
               <br className="hidden md:block" />
-              for a better life."
+              {t('founder.quote4')}
             </p>
           </motion.blockquote>
 
@@ -93,7 +91,7 @@ export default function Founder() {
             transition={{ duration: 0.6, delay: 0.6 }}
             className="mt-6 md:mt-8 text-gray-300 text-base md:text-lg font-bold tracking-[0.2em] uppercase"
           >
-            — Founder, Kari King
+            {t('founder.founderTitle')}
           </motion.p>
 
           {/* ── Premium Trust Badges ── */}
@@ -103,7 +101,7 @@ export default function Founder() {
             transition={{ duration: 0.8, delay: 0.8 }}
             className="mt-10 md:mt-12 flex flex-wrap items-center justify-center gap-3 md:gap-5"
           >
-            {['100% Country Meat', 'No Broiler', 'Fresh Cut Daily'].map((badge, idx) => (
+            {[t('founder.badges.b1'), t('founder.badges.b2'), t('founder.badges.b3')].map((badge, idx) => (
               <div 
                 key={idx} 
                 className="flex items-center gap-2.5 bg-black/40 backdrop-blur-md border border-white/10 px-5 py-2.5 rounded-full shadow-[0_4px_20px_rgba(220,38,38,0.15)] hover:border-red-500/50 hover:bg-white/10 transition-colors duration-300 cursor-default"
@@ -179,7 +177,7 @@ export default function Founder() {
             transition={{ duration: 0.7 }}
             className="text-3xl md:text-4xl lg:text-5xl font-black text-white tracking-tight mb-5 md:mb-6"
           >
-            Join Our <span className="text-yellow-400">Mission.</span>
+            {t('founder.ctaTitle1')} <span className="text-yellow-400">{t('founder.ctaTitle2')}</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0 }}
@@ -188,7 +186,7 @@ export default function Founder() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-red-200 text-lg mb-10 font-medium"
           >
-            Be part of the movement to bring real, organic food back to every family's kitchen.
+            {t('founder.ctaSub')}
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -203,13 +201,13 @@ export default function Founder() {
               rel="noopener noreferrer"
               className="btn-primary px-10 py-5 text-base"
             >
-              Chat With Us
+              {t('founder.ctaBtn1')}
             </a>
             <Link
               to="/contact"
               className="bg-white/10 backdrop-blur-sm text-white font-bold text-sm uppercase tracking-wider px-10 py-5 rounded-full border border-white/20 hover:bg-white/20 transition-all hover:scale-105"
             >
-              Contact Page
+              {t('founder.ctaBtn2')}
             </Link>
           </motion.div>
         </div>

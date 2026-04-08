@@ -2,8 +2,10 @@ import { useEffect, useRef, useState, useMemo } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import gsap from 'gsap';
 import { ArrowRight, Play, Sword } from 'lucide-react'; // Using Sword as a knife slash visual if SVG isn't custom
+import { useTranslation } from 'react-i18next';
 
 export const Hero = () => {
+  const { t } = useTranslation();
   const sectionRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const logoBoxRef = useRef<HTMLDivElement>(null);
@@ -249,6 +251,15 @@ export const Hero = () => {
         className="absolute inset-0 -z-50 w-full h-full transition-colors"
       />
 
+      {/* Floating Halal Badge (Below Order Now button) */}
+      <div className="absolute top-24 right-6 md:top-28 md:right-12 z-50 flex items-center justify-center w-16 h-16 md:w-20 md:h-20 bg-white rounded-full overflow-hidden shadow-[0_4px_20px_rgba(255,255,255,0.15)] ring-2 ring-white/20">
+        <img 
+          src="/images/halal.jpg" 
+          alt="Halal Certified" 
+          className="w-[120%] h-[120%] object-cover scale-[1.2]" 
+        />
+      </div>
+
       {/* Extreme Mass Fire Background hidden until Logo Reveal */}
       <div ref={massBgRef} className="absolute inset-0 -z-40 w-full h-full flex items-center justify-center mix-blend-screen opacity-0 pointer-events-none">
         <div className="absolute inset-0 w-full h-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-yellow-500/40 via-red-600/20 to-transparent blur-3xl animate-pulse" />
@@ -336,9 +347,9 @@ export const Hero = () => {
           {/* Premium Left Side Typography */}
           <div className="hidden lg:flex absolute left-[-400px] top-1/2 -translate-y-1/2 flex-col items-start z-10 w-[350px] gap-8">
             {[
-              "100% Organic",
-              "Farm Fresh Meat",
-              "From Our Farms"
+              t('hero.leftText1'),
+              t('hero.leftText2'),
+              t('hero.leftText3')
             ].map((text, i) => (
               <div key={i} className="side-text-left flex items-center gap-4">
                 <div className="w-1.5 h-1.5 rounded-full bg-red-600 shadow-[0_0_10px_rgba(220,38,38,0.8)]" />
@@ -352,9 +363,9 @@ export const Hero = () => {
           {/* Premium Right Side Typography */}
           <div className="hidden lg:flex absolute right-[-400px] top-1/2 -translate-y-1/2 flex-col items-end z-10 w-[350px] gap-8 text-right">
             {[
-              "No Chemicals",
-              "Hygienic Processing",
-              "Doorstep Delivery"
+              t('hero.rightText1'),
+              t('hero.rightText2'),
+              t('hero.rightText3')
             ].map((text, i) => (
               <div key={i} className="side-text-right flex items-center gap-4 flex-row-reverse">
                 <div className="w-1.5 h-1.5 rounded-full bg-red-600 shadow-[0_0_10px_rgba(220,38,38,0.8)]" />
@@ -378,7 +389,7 @@ export const Hero = () => {
           rel="noopener noreferrer"
           className="bg-gradient-to-r from-red-600 to-red-900 hover:from-red-500 hover:to-red-700 text-white flex items-center gap-4 px-12 py-5 text-lg shadow-[0_20px_40px_rgba(255,0,0,0.4)] border border-red-500/50 group overflow-hidden transition-all hover:scale-105 skew-x-[-10deg]"
         >
-          <span className="relative z-10 font-black uppercase tracking-[0.2em] skew-x-[10deg]">Order Fast Delivery</span>
+          <span className="relative z-10 font-black uppercase tracking-[0.2em] skew-x-[10deg]">{t('hero.cta')}</span>
           <ArrowRight size={24} className="relative z-10 group-hover:translate-x-3 transition-transform skew-x-[10deg]" />
         </a>
       </div>

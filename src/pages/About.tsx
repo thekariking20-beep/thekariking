@@ -1,62 +1,64 @@
-import { useRef } from 'react';
+import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { Leaf, ShieldCheck, HeartPulse, Tractor, MapPin } from 'lucide-react';
-
-const trustCards = [
-  {
-    icon: Leaf,
-    title: '100% Organic',
-    description: 'No hormones, no artificial growth. Pure, natural meat as nature intended.',
-    color: 'from-green-500 to-emerald-700',
-    glow: 'rgba(34,197,94,0.4)',
-  },
-  {
-    icon: HeartPulse,
-    title: 'No Chemicals',
-    description: 'Processed without preservatives or chemical washes. Just pure freshness.',
-    color: 'from-blue-500 to-indigo-700',
-    glow: 'rgba(59,130,246,0.4)',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Hygienic Cuts',
-    description: 'Sanitized environments and export-grade hygiene checks at every stage.',
-    color: 'from-red-500 to-rose-700',
-    glow: 'rgba(239,68,68,0.4)',
-  },
-  {
-    icon: Tractor,
-    title: 'Local Farmers',
-    description: 'Directly sourced from trusted Tamil Nadu farmers, empowering local agriculture.',
-    color: 'from-orange-500 to-amber-700',
-    glow: 'rgba(245,158,11,0.4)',
-  },
-];
-
-const timeline = [
-  {
-    year: '2023',
-    title: 'Started Locally',
-    desc: 'Began with a small shop in Krishnagiri, focusing exclusively on pure native breeds and ethical sourcing.',
-  },
-  {
-    year: '2024',
-    title: 'Built Trust',
-    desc: 'Expanded our network of local farmers and introduced rigorous hygiene standards, serving 5,000+ local families.',
-  },
-  {
-    year: '2025',
-    title: 'Expanded Delivery',
-    desc: 'Launched our digital storefront and premium logistics to bring farm-fresh quality directly to your doorstep across the region.',
-  },
-];
-
-import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 export default function About() {
+  const { t } = useTranslation();
+
   React.useEffect(() => {
     document.title = "About Kari King – Organic Meat You Can Trust";
   }, []);
+
+  const trustCards = [
+    {
+      icon: Leaf,
+      title: t('about.c1_title'),
+      description: t('about.c1_desc'),
+      color: 'from-green-500 to-emerald-700',
+      glow: 'rgba(34,197,94,0.4)',
+    },
+    {
+      icon: HeartPulse,
+      title: t('about.c2_title'),
+      description: t('about.c2_desc'),
+      color: 'from-blue-500 to-indigo-700',
+      glow: 'rgba(59,130,246,0.4)',
+    },
+    {
+      icon: ShieldCheck,
+      title: t('about.c3_title'),
+      description: t('about.c3_desc'),
+      color: 'from-red-500 to-rose-700',
+      glow: 'rgba(239,68,68,0.4)',
+    },
+    {
+      icon: Tractor,
+      title: t('about.c4_title'),
+      description: t('about.c4_desc'),
+      color: 'from-orange-500 to-amber-700',
+      glow: 'rgba(245,158,11,0.4)',
+    },
+  ];
+
+  const timeline = [
+    {
+      year: '2023',
+      title: t('about.t1_title'),
+      desc: t('about.t1_desc'),
+    },
+    {
+      year: '2024',
+      title: t('about.t2_title'),
+      desc: t('about.t2_desc'),
+    },
+    {
+      year: '2025',
+      title: t('about.t3_title'),
+      desc: t('about.t3_desc'),
+    },
+  ];
+
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -102,7 +104,7 @@ export default function About() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="text-white/60 font-medium text-xs md:text-sm tracking-[0.4em] uppercase mb-6 md:mb-8 ml-2"
           >
-            The Kari King Philosophy
+            {t('about.heroTag')}
           </motion.p>
 
           <motion.h1
@@ -111,14 +113,14 @@ export default function About() {
             transition={{ duration: 1, delay: 0.2 }}
             className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white tracking-widest leading-[1.1] font-display"
           >
-            Not Just Meat.<br/>
+            <span dangerouslySetInnerHTML={{ __html: t('about.heroTitle1') }} />
             <motion.span 
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className="inline-block mt-2 bg-gradient-to-r from-red-600 via-red-500 to-orange-500 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(239,68,68,0.3)]"
             >
-              A Promise.
+              {t('about.heroTitle2')}
             </motion.span>
           </motion.h1>
         </motion.div>
@@ -139,21 +141,21 @@ export default function About() {
             <div className="w-12 h-1 bg-gradient-to-r from-red-600 to-orange-500 rounded-full" />
             
             <h2 className="text-3xl md:text-5xl font-black text-white tracking-tight leading-[1.2] font-display">
-              Food that respects tradition.
+              {t('about.storyTitle')}
             </h2>
             
             <div className="space-y-6 text-gray-400 text-lg md:text-xl font-medium leading-relaxed font-sans">
               <p>
-                From the soil of Tamil Nadu, we bring you more than just sustenance. We bring you integrity.
+                {t('about.storyP1')}
               </p>
               <p>
-                We saw the industry cutting corners. Mass production replacing generational wisdom. Chemicals replacing care. <span className="text-white">We decided to change that.</span>
+                {t('about.storyP2_1')}<span className="text-white">{t('about.storyP2_2')}</span>
               </p>
             </div>
             
             <div className="mt-4 p-6 border-l-2 border-red-600/50 bg-red-950/20 rounded-r-2xl">
               <p className="text-gray-300 italic font-medium leading-relaxed">
-                "Our promise is simple: If we won't feed it to our own families, we won't sell it to yours."
+                {t('about.storyQuote')}
               </p>
             </div>
           </motion.div>
@@ -183,8 +185,8 @@ export default function About() {
                    <MapPin size={20} className="text-red-500" />
                  </div>
                  <div>
-                   <p className="font-bold text-sm tracking-widest uppercase">Rooted In</p>
-                   <p className="font-black text-xl font-display">Tamil Nadu</p>
+                   <p className="font-bold text-sm tracking-widest uppercase">{t('about.rootedIn')}</p>
+                   <p className="font-black text-xl font-display">{t('about.tamilNadu')}</p>
                  </div>
               </div>
             </div>
@@ -205,9 +207,9 @@ export default function About() {
             className="text-center mb-20"
           >
             <h2 className="text-4xl md:text-6xl font-black text-white tracking-tight font-display mb-4">
-              Our <span className="text-red-600">Journey</span>
+              {t('about.journeyTitle1')} <span className="text-red-600">{t('about.journeyTitle2')}</span>
             </h2>
-            <p className="text-gray-400 font-medium text-lg">From a local vision to a trusted standard.</p>
+            <p className="text-gray-400 font-medium text-lg">{t('about.journeySub')}</p>
           </motion.div>
 
           <div className="relative pl-8 md:pl-0">
@@ -266,9 +268,9 @@ export default function About() {
             transition={{ duration: 0.7 }}
             className="text-center mb-16"
           >
-            <p className="text-red-600 font-bold text-xs tracking-[0.3em] uppercase mb-4">Uncompromising Standards</p>
+            <p className="text-red-600 font-bold text-xs tracking-[0.3em] uppercase mb-4">{t('about.codeTag')}</p>
             <h2 className="text-3xl md:text-5xl lg:text-5xl font-black text-white tracking-tight font-display">
-              The Kari King <span className="text-red-600 drop-shadow-[0_0_15px_rgba(220,38,38,0.5)]">Code.</span>
+              {t('about.codeTitle1')} <span className="text-red-600 drop-shadow-[0_0_15px_rgba(220,38,38,0.5)]">{t('about.codeTitle2')}</span>
             </h2>
           </motion.div>
 

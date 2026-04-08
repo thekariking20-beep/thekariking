@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ShoppingCart, Plus, Star, Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 export interface ProductCardProps {
   id: string;
@@ -16,6 +17,8 @@ export interface ProductCardProps {
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ name, tamilName, price, unit, image, category, tag, delay = 0 }) => {
+  const { t } = useTranslation();
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -82,7 +85,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ name, tamilName, price
 
         <div className="flex items-center justify-between pt-4 border-t border-brand-dark/5">
           <div className="flex flex-col">
-            <span className="text-xs font-bold text-brand-dark/40 uppercase tracking-wider">Price</span>
+            <span className="text-xs font-bold text-brand-dark/40 uppercase tracking-wider">{t('productCard.price')}</span>
             <div className="flex items-baseline gap-1">
               <span className="text-3xl font-black text-brand-dark">₹{price}</span>
               <span className="text-xs font-bold text-brand-dark/40">/ {unit}</span>

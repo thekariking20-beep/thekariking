@@ -2,77 +2,107 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ProductGrid } from './ProductGrid';
 import { cn } from '@/lib/utils';
-
-const categories = [
-  { id: 'all', name: 'All Products', tamil: 'அனைத்தும்' },
-  { id: 'chicken', name: 'Chicken', tamil: 'கோழி' },
-  { id: 'mutton', name: 'Mutton', tamil: 'ஆடு' },
-  { id: 'fish', name: 'Fish & Crab', tamil: 'மீன் & நண்டு' },
-  { id: 'dairy', name: 'Eggs & Milk', tamil: 'முட்டை & பால்' },
-];
-
-const products = [
-  {
-    id: '1',
-    name: 'Country Chicken',
-    tamilName: 'நாட்டுக்கோழி',
-    price: '450',
-    unit: 'kg',
-    category: 'chicken',
-    tag: 'Bestseller',
-    image: 'https://picsum.photos/seed/chicken/600/600',
-  },
-  {
-    id: '2',
-    name: 'Premium Mutton',
-    tamilName: 'ஆட்டுக்கறி',
-    price: '850',
-    unit: 'kg',
-    category: 'mutton',
-    tag: 'Fresh',
-    image: 'https://picsum.photos/seed/mutton/600/600',
-  },
-  {
-    id: '3',
-    name: 'Seer Fish',
-    tamilName: 'வஞ்சரம் மீன்',
-    price: '1200',
-    unit: 'kg',
-    category: 'fish',
-    tag: 'Premium',
-    image: 'https://picsum.photos/seed/fish/600/600',
-  },
-  {
-    id: '4',
-    name: 'Blue Crab',
-    tamilName: 'நீல நண்டு',
-    price: '650',
-    unit: 'kg',
-    category: 'fish',
-    image: 'https://picsum.photos/seed/crab/600/600',
-  },
-  {
-    id: '5',
-    name: 'Organic Eggs',
-    tamilName: 'நாட்டுக்கோழி முட்டை',
-    price: '120',
-    unit: '10 pcs',
-    category: 'dairy',
-    image: 'https://picsum.photos/seed/eggs/600/600',
-  },
-  {
-    id: '6',
-    name: 'Pure Cow Milk',
-    tamilName: 'பசும்பால்',
-    price: '65',
-    unit: 'Litre',
-    category: 'dairy',
-    image: 'https://picsum.photos/seed/milk/600/600',
-  },
-];
+import { useTranslation } from 'react-i18next';
 
 export const Categories = () => {
   const [activeCategory, setActiveCategory] = useState('all');
+  const { t } = useTranslation();
+
+  const categories = [
+    { id: 'all', name: t('categoriesList.all'), tamil: t('categoriesList.allTamil') },
+    { id: 'chicken', name: t('categoriesList.chicken'), tamil: t('categoriesList.chickenTamil') },
+    { id: 'mutton', name: t('categoriesList.mutton'), tamil: t('categoriesList.muttonTamil') },
+    { id: 'fish', name: t('categoriesList.fish'), tamil: t('categoriesList.fishTamil') },
+    { id: 'dairy', name: t('categoriesList.dairy'), tamil: t('categoriesList.dairyTamil') },
+  ];
+
+  const products = [
+    {
+      id: '1',
+      name: t('categoriesList.p1_name'),
+      tamilName: t('categoriesList.p1_tamil'),
+      price: '450',
+      unit: 'kg',
+      category: 'chicken',
+      tag: t('categoriesList.p1_tag'),
+      image: '/images/roaster.jpg',
+    },
+    {
+      id: '2',
+      name: t('categoriesList.p2_name'),
+      tamilName: t('categoriesList.p2_tamil'),
+      price: '850',
+      unit: 'kg',
+      category: 'mutton',
+      tag: t('categoriesList.p2_tag'),
+      image: '/images/mutton_meat.png',
+    },
+    {
+      id: '3',
+      name: t('categoriesList.p3_name'),
+      tamilName: t('categoriesList.p3_tamil'),
+      price: '1200',
+      unit: 'kg',
+      category: 'fish',
+      tag: t('categoriesList.p3_tag'),
+      image: '/images/fish.jpg',
+    },
+    {
+      id: '4',
+      name: t('categoriesList.p4_name'),
+      tamilName: t('categoriesList.p4_tamil'),
+      price: '650',
+      unit: 'kg',
+      category: 'fish',
+      image: '/images/crabs.jpg',
+    },
+    {
+      id: '5',
+      name: t('categoriesList.p5_name'),
+      tamilName: t('categoriesList.p5_tamil'),
+      price: '120',
+      unit: '10 pcs',
+      category: 'dairy',
+      image: '/images/Egg.jpeg',
+    },
+    {
+      id: '6',
+      name: t('categoriesList.p6_name'),
+      tamilName: t('categoriesList.p6_tamil'),
+      price: '65',
+      unit: 'Litre',
+      category: 'dairy',
+      image: '/images/fresh_milk.png',
+    },
+    {
+      id: '7',
+      name: t('categoriesList.p7_name'),
+      tamilName: t('categoriesList.p7_tamil'),
+      price: '800',
+      unit: 'kg',
+      category: 'chicken',
+      tag: t('categoriesList.p7_tag'),
+      image: '/images/kadaknath_chicken_meat.jpg',
+    },
+    {
+      id: '8',
+      name: t('categoriesList.p8_name'),
+      tamilName: t('categoriesList.p8_tamil'),
+      price: '550',
+      unit: 'kg',
+      category: 'chicken',
+      image: '/images/duck.jpg',
+    },
+    {
+      id: '9',
+      name: t('categoriesList.p9_name'),
+      tamilName: t('categoriesList.p9_tamil'),
+      price: '150',
+      unit: '10 pcs',
+      category: 'dairy',
+      image: '/images/quail_eggs.jpg',
+    }
+  ];
 
   const filteredProducts = activeCategory === 'all' 
     ? products 
@@ -84,10 +114,10 @@ export const Categories = () => {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div className="flex flex-col gap-4">
-            <span className="text-brand-green font-black tracking-widest uppercase text-sm">Our Menu</span>
+            <span className="text-brand-green font-black tracking-widest uppercase text-sm">{t('categoriesList.tag')}</span>
             <h2 className="text-4xl md:text-6xl font-black text-brand-dark leading-tight">
-              Explore Our <br />
-              <span className="text-gradient">Fresh Categories</span>
+              {t('categoriesList.title1')} <br />
+              <span className="text-gradient">{t('categoriesList.title2')}</span>
             </h2>
           </div>
           
@@ -119,10 +149,11 @@ export const Categories = () => {
         {/* View All CTA */}
         <div className="mt-16 text-center">
           <button className="btn-secondary px-12">
-            View Full Menu
+            {t('categoriesList.viewAll')}
           </button>
         </div>
       </div>
     </section>
   );
 };
+

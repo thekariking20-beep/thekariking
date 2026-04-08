@@ -1,15 +1,18 @@
 import { motion } from 'motion/react';
 import { Phone, Mail, MapPin, Navigation, Clock, ExternalLink } from 'lucide-react';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 const DIRECTIONS_URL = 'https://www.google.com/maps/dir/?api=1&destination=The+Kari+King+Chinnabatakanapalli+Krishnagiri';
 const MAP_EMBED = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d150000.0!2d78.17!3d12.72!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDQzJzEyLjAiTiA3OMKwMTAnMTIuMCJF!5e0!3m2!1sen!2sin!4v1700000000000';
 
-import React from 'react';
-
 export default function Contact() {
+  const { t } = useTranslation();
+
   React.useEffect(() => {
     document.title = "Contact Kari King – Order Fresh Meat";
   }, []);
+  
   return (
     <section className="min-h-screen bg-brand-cream">
       {/* ── Compact Hero ── */}
@@ -24,7 +27,7 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
             className="text-yellow-400 font-bold text-sm tracking-[0.3em] uppercase mb-4"
           >
-            Find Us Here
+            {t('contact.heroTag')}
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
@@ -32,7 +35,7 @@ export default function Contact() {
             transition={{ duration: 0.8, delay: 0.1 }}
             className="text-3xl md:text-5xl lg:text-6xl font-black text-white tracking-tight"
           >
-            Visit Our Store
+            {t('contact.heroTitle')}
           </motion.h1>
           <motion.div
             initial={{ scaleX: 0 }}
@@ -82,7 +85,7 @@ export default function Contact() {
           }}
         >
           <Navigation size={20} fill="white" />
-          Get Directions
+          {t('contact.getDirections')}
           <ExternalLink size={14} className="opacity-60" />
         </motion.a>
       </motion.div>
@@ -102,13 +105,13 @@ export default function Contact() {
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center mb-6 shadow-lg">
               <MapPin className="text-white" size={24} />
             </div>
-            <p className="text-gray-500 text-xs font-bold tracking-[0.2em] uppercase mb-2">Store Address</p>
-            <h3 className="text-gray-900 font-black text-xl mb-3">The Kari King</h3>
+            <p className="text-gray-500 text-xs font-bold tracking-[0.2em] uppercase mb-2">{t('contact.storeTitle')}</p>
+            <h3 className="text-gray-900 font-black text-xl mb-3">{t('contact.storeName')}</h3>
             <p className="text-gray-700 font-medium leading-relaxed text-sm">
-              Chinnabatakanapalli Vill,<br />
-              Thuppuganapalli PYT,<br />
-              Soolagiri TK,<br />
-              Krishnagiri — 635119
+              {t('contact.address1')}<br />
+              {t('contact.address2')}<br />
+              {t('contact.address3')}<br />
+              {t('contact.address4')}
             </p>
             <a
               href={DIRECTIONS_URL}
@@ -117,7 +120,7 @@ export default function Contact() {
               className="inline-flex items-center gap-2 mt-5 text-red-600 font-bold text-sm hover:text-red-800 transition-colors"
             >
               <Navigation size={14} />
-              Open in Maps
+              {t('contact.openInMaps')}
             </a>
           </motion.div>
 
@@ -132,7 +135,7 @@ export default function Contact() {
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-700 flex items-center justify-center mb-6 shadow-lg">
               <Phone className="text-white" size={24} />
             </div>
-            <p className="text-gray-500 text-xs font-bold tracking-[0.2em] uppercase mb-2">Call Us</p>
+            <p className="text-gray-500 text-xs font-bold tracking-[0.2em] uppercase mb-2">{t('contact.callUs')}</p>
             <div className="space-y-3">
               <a
                 href="tel:+919442735406"
@@ -161,7 +164,7 @@ export default function Contact() {
               style={{ background: 'linear-gradient(135deg, #25D366, #128C7E)' }}
             >
               <Phone size={16} />
-              Call Now
+              {t('contact.callNow')}
             </a>
           </motion.div>
 
@@ -176,7 +179,7 @@ export default function Contact() {
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-700 flex items-center justify-center mb-6 shadow-lg">
               <Mail className="text-white" size={24} />
             </div>
-            <p className="text-gray-500 text-xs font-bold tracking-[0.2em] uppercase mb-2">Email</p>
+            <p className="text-gray-500 text-xs font-bold tracking-[0.2em] uppercase mb-2">{t('contact.email')}</p>
             <a
               href="mailto:thekariking20@gmail.com"
               className="text-gray-900 font-bold text-base hover:text-blue-700 transition-colors break-all"
@@ -187,10 +190,10 @@ export default function Contact() {
             <div className="mt-8 pt-6 border-t border-gray-100">
               <div className="flex items-center gap-3 mb-3">
                 <Clock size={16} className="text-yellow-500" />
-                <p className="text-gray-500 text-xs font-bold tracking-[0.2em] uppercase">Working Hours</p>
+                <p className="text-gray-500 text-xs font-bold tracking-[0.2em] uppercase">{t('contact.workingHours')}</p>
               </div>
-              <p className="text-gray-900 font-bold text-base">Mon – Sun</p>
-              <p className="text-gray-600 font-semibold text-sm">6:00 AM – 10:00 PM</p>
+              <p className="text-gray-900 font-bold text-base">{t('contact.days')}</p>
+              <p className="text-gray-600 font-semibold text-sm">{t('contact.times')}</p>
             </div>
           </motion.div>
         </div>

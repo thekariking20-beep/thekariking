@@ -1,42 +1,54 @@
-import { useState, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X } from 'lucide-react';
-
-const galleryItems = [
-  // Chicken
-  { id: 1, src: '/images/gallery/kozhi.png', category: 'chicken', label: 'Naatu Kozhi Cuts' },
-  { id: 2, src: '/images/raw_country_chicken.png', category: 'chicken', label: 'Country Chicken' },
-  // Mutton
-  { id: 3, src: '/images/gallery/mutton.png', category: 'mutton', label: 'Naatu Mutton Cuts' },
-  { id: 4, src: '/images/raw_goat_meat.png', category: 'mutton', label: 'Premium Goat Meat' },
-  // Fish
-  { id: 5, src: '/images/gallery/fish.png', category: 'fish', label: 'Fresh Catch Scale Fish' },
-  { id: 6, src: '/images/raw_fish_flesh.png', category: 'fish', label: 'Raw Fish Flesh' },
-  // Crab
-  { id: 7, src: '/images/gallery/crab.png', category: 'crab', label: 'Live Nandu' },
-  { id: 8, src: '/images/raw_live_crab.png', category: 'crab', label: 'Fresh Wild Crab' },
-  // Eggs
-  { id: 9, src: '/images/gallery/eggs.png', category: 'eggs', label: 'Naatu Muttai' },
-  { id: 10, src: '/images/raw_organic_eggs.png', category: 'eggs', label: 'Brown Country Eggs' },
-  // Exotic
-  { id: 11, src: '/images/gallery/rabbit.png', category: 'exotic', label: 'Fresh Rabbit Meat' },
-  { id: 12, src: '/images/gallery/quail.png', category: 'exotic', label: 'Dressed Kadai (Quail)' }
-];
-
-const categories = ['All', 'Chicken', 'Mutton', 'Fish', 'Crab', 'Eggs', 'Exotic'];
-
-import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 export default function Gallery() {
+  const { t } = useTranslation();
+
   React.useEffect(() => {
     document.title = "Kari King Gallery – Fresh & Hygienic Meat";
   }, []);
-  const [activeFilter, setActiveFilter] = useState('All');
+
+  const galleryItems = [
+    // Chicken
+    { id: 1, src: '/images/gallery/kozhi.png', category: 'chicken', label: t('gallery.items.i1') },
+    { id: 2, src: '/images/raw_country_chicken.png', category: 'chicken', label: t('gallery.items.i2') },
+    // Mutton
+    { id: 3, src: '/images/gallery/mutton.png', category: 'mutton', label: t('gallery.items.i3') },
+    { id: 4, src: '/images/raw_goat_meat.png', category: 'mutton', label: t('gallery.items.i4') },
+    // Fish
+    { id: 5, src: '/images/gallery/fish.png', category: 'fish', label: t('gallery.items.i5') },
+    { id: 6, src: '/images/raw_fish_flesh.png', category: 'fish', label: t('gallery.items.i6') },
+    // Crab
+    { id: 7, src: '/images/gallery/crab.png', category: 'crab', label: t('gallery.items.i7') },
+    { id: 8, src: '/images/raw_live_crab.png', category: 'crab', label: t('gallery.items.i8') },
+    // Eggs
+    { id: 9, src: '/images/gallery/eggs.png', category: 'eggs', label: t('gallery.items.i9') },
+    { id: 10, src: '/images/raw_organic_eggs.png', category: 'eggs', label: t('gallery.items.i10') },
+    // Exotic
+    { id: 11, src: '/images/gallery/rabbit.png', category: 'exotic', label: t('gallery.items.i11') },
+    { id: 12, src: '/images/gallery/quail.png', category: 'exotic', label: t('gallery.items.i12') }
+  ];
+
+  const categoriesMap: { [key: string]: string } = {
+    'all': t('gallery.filters.all'),
+    'chicken': t('gallery.filters.chicken'),
+    'mutton': t('gallery.filters.mutton'),
+    'fish': t('gallery.filters.fish'),
+    'crab': t('gallery.filters.crab'),
+    'eggs': t('gallery.filters.eggs'),
+    'exotic': t('gallery.filters.exotic')
+  };
+
+  const categories = Object.keys(categoriesMap);
+
+  const [activeFilter, setActiveFilter] = useState('all');
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
 
-  const filtered = activeFilter === 'All'
+  const filtered = activeFilter === 'all'
     ? galleryItems
-    : galleryItems.filter(item => item.category === activeFilter.toLowerCase());
+    : galleryItems.filter(item => item.category === activeFilter);
 
   const closeLightbox = useCallback(() => setLightboxImage(null), []);
 
@@ -58,7 +70,7 @@ export default function Gallery() {
             transition={{ duration: 0.6 }}
             className="text-yellow-400 font-bold text-sm tracking-[0.3em] uppercase mb-4 drop-shadow-md"
           >
-            Visual Experience
+            {t('gallery.heroTag')}
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
@@ -66,7 +78,7 @@ export default function Gallery() {
             transition={{ duration: 0.8, delay: 0.1 }}
             className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-black text-white tracking-tight leading-[0.95] drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]"
           >
-            Our Gallery
+            {t('gallery.heroTitle')}
           </motion.h1>
           <motion.div
             initial={{ scaleX: 0 }}
@@ -105,19 +117,19 @@ export default function Gallery() {
       {/* ── Category Filter Pills ── */}
       <div className="sticky top-14 md:top-16 z-50 bg-black/80 backdrop-blur-xl border-b border-white/5 py-4">
         <div className="max-w-screen-2xl mx-auto px-4 md:px-6 flex items-center justify-center gap-2 md:gap-3 flex-wrap">
-          {categories.map((cat) => (
+          {categories.map((catKey) => (
             <button
-              key={cat}
-              onClick={() => setActiveFilter(cat)}
+              key={catKey}
+              onClick={() => setActiveFilter(catKey)}
               className={`
                 px-4 md:px-6 py-2.5 md:py-2.5 rounded-full text-xs md:text-sm font-bold tracking-wider uppercase transition-all duration-300
-                ${activeFilter === cat
+                ${activeFilter === catKey
                   ? 'bg-gradient-to-r from-red-600 to-red-800 text-white shadow-[0_0_20px_rgba(220,38,38,0.4)]'
                   : 'bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white border border-white/10'
                 }
               `}
             >
-              {cat}
+              {categoriesMap[catKey]}
             </button>
           ))}
         </div>
@@ -151,7 +163,7 @@ export default function Gallery() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4 md:p-6">
                   <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                     <span className="text-yellow-400 text-xs font-bold tracking-widest uppercase drop-shadow-md">
-                      {item.category}
+                      {categoriesMap[item.category]}
                     </span>
                     <h3 className="text-white font-black text-xl md:text-2xl mt-1 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">{item.label}</h3>
                   </div>

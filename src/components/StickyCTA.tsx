@@ -1,12 +1,14 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MessageCircle, Phone, Smartphone, ShoppingBag } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const WHATSAPP_BULK_MSG = encodeURIComponent(
   `Hello Kari King Team,\n\nI am interested in placing a *Bulk Order* for fresh meat.\n\nCould you please share details on:\n• Minimum order quantity\n• Bulk pricing & discounts\n• Delivery schedule & coverage area\n• Available meat varieties\n\nLooking forward to a long-term business relationship.\n\nThank you.`
 );
 
 export const FloatingWhatsApp = () => {
+  const { t } = useTranslation();
   return (
     <motion.a
       href={`https://wa.me/916380886374?text=${WHATSAPP_BULK_MSG}`}
@@ -26,14 +28,14 @@ export const FloatingWhatsApp = () => {
         shadow-xl border border-gray-100 whitespace-nowrap
         translate-x-2 group-hover:translate-x-0
       ">
-        <p className="font-bold text-gray-800">Bulk Booking via WhatsApp</p>
-        <p className="text-xs text-gray-500 font-normal mt-0.5">Business enquiries welcome</p>
+        <p className="font-bold text-gray-800">{t('stickyCTA.waBulkT')}</p>
+        <p className="text-xs text-gray-500 font-normal mt-0.5">{t('stickyCTA.waBulkS')}</p>
       </div>
 
       {/* Green bubble with real WhatsApp icon */}
       <div className="relative w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-[0_8px_30px_rgba(37,211,102,0.55)]">
         <svg viewBox="0 0 32 32" width="28" height="28" fill="white" xmlns="http://www.w3.org/2000/svg">
-          <path d="M16.002 2.667C8.637 2.667 2.667 8.637 2.667 16c0 2.34.643 4.615 1.862 6.604L2.667 29.333l6.927-1.816A13.282 13.282 0 0 0 16.002 29.333c7.363 0 13.331-5.97 13.331-13.333S23.365 2.667 16.002 2.667zm0 24.445a11.07 11.07 0 0 1-5.64-1.546l-.404-.24-4.112 1.079 1.098-4.007-.263-.41A11.065 11.065 0 0 1 4.89 16c0-6.122 4.988-11.111 11.112-11.111S27.113 9.878 27.113 16c0 6.123-4.988 11.112-11.111 11.112zm6.096-8.32c-.334-.167-1.974-.974-2.28-1.085-.307-.11-.53-.167-.754.167-.222.334-.863 1.085-1.057 1.307-.194.223-.39.25-.724.084-.334-.167-1.41-.52-2.685-1.657-.993-.886-1.663-1.98-1.858-2.314-.194-.334-.02-.515.146-.681.15-.15.334-.39.5-.584.167-.195.223-.334.334-.557.11-.222.056-.417-.028-.584-.083-.167-.753-1.813-1.032-2.484-.272-.653-.547-.564-.753-.574-.194-.01-.417-.012-.64-.012-.223 0-.585.083-.891.417-.307.334-1.17 1.14-1.17 2.786 0 1.647 1.197 3.237 1.364 3.46.167.222 2.355 3.596 5.708 5.043.798.344 1.42.55 1.905.703.8.255 1.53.219 2.106.133.642-.096 1.974-.807 2.252-1.587.279-.78.279-1.45.195-1.587-.083-.139-.307-.223-.64-.39z"/>
+          <path d="M16.002 2.667C8.637 2.667 2.667 8.637 2.667 16c0 2.34.643 4.615 1.862 6.604L2.667 29.333l6.927-1.816A13.282 13.282 0 0 0 16.002 29.333c7.363 0 13.331-5.97 13.331-13.333S23.365 2.667 16.002 2.667zm0 24.445a11.07 11.07 0 0 1-5.64-1.546l-.404-.24-4.112 1.079 1.098-4.007-.263-.41A11.065 11.065 0 0 1 4.89 16c0-6.122 4.988-11.111 11.112-11.111S27.113 9.878 27.113 16c0 6.123-4.988 11.112-11.112 11.112zm6.096-8.32c-.334-.167-1.974-.974-2.28-1.085-.307-.11-.53-.167-.754.167-.222.334-.863 1.085-1.057 1.307-.194.223-.39.25-.724.084-.334-.167-1.41-.52-2.685-1.657-.993-.886-1.663-1.98-1.858-2.314-.194-.334-.02-.515.146-.681.15-.15.334-.39.5-.584.167-.195.223-.334.334-.557.11-.222.056-.417-.028-.584-.083-.167-.753-1.813-1.032-2.484-.272-.653-.547-.564-.753-.574-.194-.01-.417-.012-.64-.012-.223 0-.585.083-.891.417-.307.334-1.17 1.14-1.17 2.786 0 1.647 1.197 3.237 1.364 3.46.167.222 2.355 3.596 5.708 5.043.798.344 1.42.55 1.905.703.8.255 1.53.219 2.106.133.642-.096 1.974-.807 2.252-1.587.279-.78.279-1.45.195-1.587-.083-.139-.307-.223-.64-.39z"/>
         </svg>
         {/* Pulse ring */}
         <span className="absolute inset-0 rounded-full bg-[#25D366] opacity-40 animate-ping" />
@@ -44,6 +46,7 @@ export const FloatingWhatsApp = () => {
 
 export const StickyCTA = () => {
   const [isVisible, setIsVisible] = React.useState(false);
+  const { t } = useTranslation();
 
   React.useEffect(() => {
     const handleScroll = () => {
@@ -97,10 +100,10 @@ export const StickyCTA = () => {
                 </div>
                 <div>
                   <p className="font-black text-lg leading-tight tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]" style={{ color: '#FFFFFF' }}>
-                    Order Fresh Meat Now
+                    {t('stickyCTA.barTitle')}
                   </p>
                   <p className="text-gray-300 text-xs mt-0.5 font-semibold">
-                    🚀 Free delivery on orders above <span className="text-yellow-400 font-bold">₹500</span>
+                    🚀 {t('stickyCTA.barSub')} <span className="text-yellow-400 font-bold">500</span>
                   </p>
                 </div>
               </div>
@@ -138,7 +141,7 @@ export const StickyCTA = () => {
                     }}
                   />
                   <Smartphone size={16} className="relative z-10" />
-                  <span className="relative z-10 uppercase tracking-wider">Order via App</span>
+                  <span className="relative z-10 uppercase tracking-wider">{t('stickyCTA.orderApp')}</span>
                 </motion.a>
 
 

@@ -1,7 +1,9 @@
 import { motion } from 'motion/react';
 import { MapPin, Phone, Clock, ExternalLink, ShieldCheck, ShoppingBag, MessageSquare, Star, Truck } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export const StoreDetails = () => {
+  const { t } = useTranslation();
   const WHATSAPP_URL = `https://wa.me/916380886374?text=${encodeURIComponent('Hello Kari King, we are interested in discussing a bulk order partnership for an upcoming event.')}`;
 
   return (
@@ -38,15 +40,15 @@ export const StoreDetails = () => {
                 </div>
                 
                 <div>
-                  <h4 className="text-white font-black text-xl mb-2">Corporate & Event Catering 🍱</h4>
+                  <h4 className="text-white font-black text-xl mb-2">{t('storeDetails.c1_title')}</h4>
                   <p className="text-gray-400 text-xs font-medium leading-relaxed">
-                    Partner with us for high-volume supply for weddings, corporate events, and large celebrations. 
+                    {t('storeDetails.c1_desc')}
                   </p>
                 </div>
                 
                 <div className="flex items-center gap-2 text-red-500 font-bold text-xs mt-auto">
                   <MessageSquare size={14} />
-                  <span>Enquire Now</span>
+                  <span>{t('storeDetails.c1_btn')}</span>
                 </div>
               </motion.a>
 
@@ -61,15 +63,15 @@ export const StoreDetails = () => {
                 </div>
                 
                 <div>
-                  <h4 className="text-white font-black text-xl mb-2">Premium Logistics 🚚</h4>
+                  <h4 className="text-white font-black text-xl mb-2">{t('storeDetails.c2_title')}</h4>
                   <p className="text-gray-400 text-xs font-medium leading-relaxed">
-                    Guaranteed freshness using specialized cold-chain capacity vehicles right to your doorstep.
+                    {t('storeDetails.c2_desc')}
                   </p>
                 </div>
                 
                 <div className="flex items-center gap-2 text-red-500 font-bold text-xs mt-auto">
                   <ExternalLink size={14} />
-                  <span>View Delivery Zones</span>
+                  <span>{t('storeDetails.c2_btn')}</span>
                 </div>
               </motion.a>
             </div>
@@ -87,13 +89,13 @@ export const StoreDetails = () => {
             className="flex flex-col gap-6 md:gap-8"
           >
             <div className="flex flex-col gap-3">
-              <span className="text-red-600 font-black tracking-[0.2em] uppercase text-[10px] md:text-xs">Flagship Presence 👑</span>
+              <span className="text-red-600 font-black tracking-[0.2em] uppercase text-[10px] md:text-xs">{t('storeDetails.tag')}</span>
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-black leading-tight text-white">
-                Experience Our <br />
-                <span className="text-red-600 drop-shadow-sm">Executive Showroom ✨</span>
+                {t('storeDetails.title1')} <br />
+                <span className="text-red-600 drop-shadow-sm">{t('storeDetails.title2')}</span>
               </h2>
               <p className="text-gray-300 text-sm md:text-base leading-relaxed max-w-md font-medium">
-                Visit Soolagiri's premier destination for high-grade organic protein and farm-fresh essentials in a state-of-the-art facility. 🏥
+                {t('storeDetails.desc')}
               </p>
             </div>
 
@@ -103,10 +105,10 @@ export const StoreDetails = () => {
                   <MapPin size={20} />
                 </div>
                 <div>
-                  <h4 className="text-base font-bold mb-1 text-white">Corporate Headquarters 📍</h4>
+                  <h4 className="text-base font-bold mb-1 text-white">{t('storeDetails.info1_title')}</h4>
                   <p className="text-gray-400 text-xs md:text-sm leading-relaxed font-medium">
-                    C.R.Complex, opposite Thiru.Vi.Ka. Government School, <br />
-                    Soolagiri, Tamil Nadu 635117 🏡
+                    {t('storeDetails.info1_desc1')} <br />
+                    {t('storeDetails.info1_desc2')}
                   </p>
                 </div>
               </div>
@@ -116,10 +118,10 @@ export const StoreDetails = () => {
                   <Phone size={20} />
                 </div>
                 <div>
-                  <h4 className="text-base font-bold mb-1 text-white">Priority Support 📞</h4>
+                  <h4 className="text-base font-bold mb-1 text-white">{t('storeDetails.info2_title')}</h4>
                   <p className="text-gray-400 text-xs md:text-sm leading-relaxed font-medium">
-                    +91 63808 86374 <br />
-                    Direct Business Line Available 📱
+                    {t('storeDetails.info2_desc1')} <br />
+                    {t('storeDetails.info2_desc2')}
                   </p>
                 </div>
               </div>
@@ -129,10 +131,10 @@ export const StoreDetails = () => {
                   <Clock size={20} />
                 </div>
                 <div>
-                  <h4 className="text-base font-bold mb-1 text-white">Business Hours ⏰</h4>
+                  <h4 className="text-base font-bold mb-1 text-white">{t('storeDetails.info3_title')}</h4>
                   <p className="text-gray-400 text-xs md:text-sm leading-relaxed font-medium">
-                    Operating Daily: 05:00 AM - 10:00 PM <br />
-                    Fresh Consignments Received Every Morning ☀️
+                    {t('storeDetails.info3_desc1')} <br />
+                    {t('storeDetails.info3_desc2')}
                   </p>
                 </div>
               </div>
@@ -145,12 +147,12 @@ export const StoreDetails = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-red-700 hover:bg-red-800 text-white font-bold px-6 py-3 rounded-full transition-all shadow-lg hover:shadow-red-900/40 active:scale-95 text-sm"
               >
-                <span>Store Directions 🗺️</span>
+                <span>{t('storeDetails.directions')}</span>
                 <ExternalLink size={16} />
               </a>
               <div className="flex items-center gap-2 text-red-500 font-bold text-xs tracking-wide">
                 <ShieldCheck size={18} />
-                <span className="uppercase">ISO Certified Quality Standards 🏅</span>
+                <span className="uppercase">{t('storeDetails.certified')}</span>
               </div>
             </div>
           </motion.div>

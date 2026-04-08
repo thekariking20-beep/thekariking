@@ -1,13 +1,15 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X, Phone, MapPin, ChevronRight } from 'lucide-react';
+import { Menu, X, Phone, MapPin, ChevronRight, Globe } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const { t, i18n } = useTranslation();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -16,12 +18,19 @@ export const Navbar = () => {
   }, []);
 
   const navLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'Gallery', href: '/gallery' },
-    { name: 'About', href: '/about' },
-    { name: 'Our Story', href: '/founder' },
-    { name: 'Contact', href: '/contact' },
+    { name: t('nav.home'), href: '/' },
+    { name: t('nav.gallery'), href: '/gallery' },
+    { name: t('nav.about'), href: '/about' },
+    { name: t('nav.ourStory'), href: '/founder' },
+    { name: t('nav.contact'), href: '/contact' },
   ];
+
+  const toggleLanguage = () => {
+    const newLang = i18n.language.startsWith('en') ? 'ta' : 'en';
+    i18n.changeLanguage(newLang);
+  };
+
+  const isTamil = i18n.language.startsWith('ta');
 
   return (
     <nav
@@ -57,7 +66,7 @@ export const Navbar = () => {
         <div className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => (
             <Link
-              key={link.name}
+              key={link.href}
               to={link.href}
               className={cn(
                 `relative px-4 py-2 text-sm font-semibold tracking-wide uppercase transition-colors duration-200 group`,
@@ -73,14 +82,45 @@ export const Navbar = () => {
           ))}
         </div>
 
-        {/* ── CTA ── */}
-        <div className="flex items-center gap-3">
+        {/* ── CTA & Lang Switch ── */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          
+          {/* Founder Avatar */}
+          <Link 
+            to="/founder" 
+            className="hidden sm:flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-full border border-white/20 overflow-hidden hover:border-yellow-400 hover:scale-105 transition-all cursor-pointer shrink-0 bg-white/10"
+            title="Our Story"
+          >
+            <img 
+              src="/images/F1.jpeg" 
+              alt="Founder" 
+              className="w-full h-full object-cover" 
+              onError={(e) => {
+                // Fallback to png if jpeg doesn't exist
+                (e.target as HTMLImageElement).src = '/images/founder.png';
+              }}
+            />
+          </Link>
+
+          {/* Language Switcher */}
+          <button 
+            onClick={toggleLanguage}
+            className="flex items-center gap-1.5 px-3 py-1.5 md:px-4 md:py-2 rounded-full border border-white/20 bg-white/5 hover:bg-white/10 active:scale-95 transition-all outline-none"
+          >
+            <Globe size={14} className={isTamil ? "text-yellow-400" : "text-white"} />
+            <span className="text-xs md:text-sm font-bold uppercase tracking-wider relative">
+              <span className={cn("transition-colors duration-300", !isTamil ? "text-white" : "text-gray-500")}>EN</span>
+              <span className="mx-1 text-gray-600">|</span>
+              <span className={cn("transition-colors duration-300", isTamil ? "text-yellow-400" : "text-gray-500")}>தமிழ்</span>
+            </span>
+          </button>
+
           <a
             href="https://app.kariking.in/"
             target="_blank"
             rel="noopener noreferrer"
             className="
-              hidden sm:flex items-center gap-2
+              hidden lg:flex items-center gap-2
               bg-gradient-to-r from-red-600 to-red-800
               hover:from-red-500 hover:to-red-700
               text-white font-bold text-sm uppercase tracking-wider
@@ -92,7 +132,7 @@ export const Navbar = () => {
             "
           >
             <Phone size={14} />
-            <span>Order Now</span>
+            <span>{t('nav.orderNow')}</span>
           </a>
 
           {/* Hamburger */}
@@ -119,7 +159,7 @@ export const Navbar = () => {
             <div className="flex flex-col px-6 py-6 gap-1">
               {navLinks.map((link) => (
                 <Link
-                  key={link.name}
+                  key={link.href}
                   to={link.href}
                   className={cn(
                     `flex items-center justify-between py-3 px-4 rounded-xl text-base font-semibold transition-all duration-200 group`,
@@ -137,7 +177,7 @@ export const Navbar = () => {
               <div className="mt-4 pt-4 border-t border-white/10 flex flex-col gap-3">
                 <div className="flex items-center gap-2 text-gray-400 text-sm px-4">
                   <MapPin size={14} />
-                  <span>Chennai, Tamil Nadu</span>
+                  <span>{t('mobileNav.location')}</span>
                 </div>
                 <a
                   href="https://app.kariking.in/"
@@ -152,7 +192,7 @@ export const Navbar = () => {
                   "
                 >
                   <Phone size={14} />
-                  Order Now
+                  {t('nav.orderNow')}
                 </a>
               </div>
             </div>

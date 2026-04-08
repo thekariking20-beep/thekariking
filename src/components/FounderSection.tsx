@@ -1,20 +1,22 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { Quote, Star, Users, MapPin } from 'lucide-react';
-
-const stats = [
-  { number: '5,000+', label: 'Families Served' },
-  { number: '5+', label: 'Years Experience' },
-  { number: '100%', label: 'Organic & Fresh' },
-  { number: '4.9★', label: 'Customer Rating' },
-];
-
-// Words to reveal with typing effect
-const quoteWords = `"Our foundation is built on ethical farming and uncompromising hygiene standards. We are not just supplying meat; we are building a sustainable, farm-to-table ecosystem that honors local agriculture while delivering premium quality to our clients." 🌱`.split(' ');
-
-const descWords = `A recognized industry leader across the Krishnagiri and Soolagiri regions, our founder has established robust supply chains with local farmers 👨‍🌾. Under his guidance, Kari King has become the trusted partner for over`.split(' ');
+import { useTranslation } from 'react-i18next';
 
 export const FounderSection = () => {
+  const { t } = useTranslation();
+
+  const stats = [
+    { number: '5,000+', label: t('founderSection.stats.s1') },
+    { number: '5+', label: t('founderSection.stats.s2') },
+    { number: '100%', label: t('founderSection.stats.s3') },
+    { number: '4.9★', label: t('founderSection.stats.s4') },
+  ];
+
+  // Words to reveal with typing effect
+  const quoteWords = t('founderSection.quote').split(' ');
+  const descWords = t('founderSection.desc1').split(' ');
+
   return (
     <section className="relative bg-gray-950 overflow-hidden py-16 md:py-24">
 
@@ -50,8 +52,8 @@ export const FounderSection = () => {
               {/* Name badge */}
               <div className="absolute bottom-5 left-5 right-5">
                 <div className="bg-black/60 backdrop-blur-md rounded-2xl px-4 py-3 border border-white/10 group-hover/photo:border-red-600/30 transition-colors duration-500">
-                  <p className="text-yellow-400 font-black text-base tracking-tight">Founder & Owner</p>
-                  <p className="text-white/70 text-xs font-medium mt-0.5">The Kari King, Krishnagiri</p>
+                  <p className="text-yellow-400 font-black text-base tracking-tight">{t('founderBadge.title')}</p>
+                  <p className="text-white/70 text-xs font-medium mt-0.5">{t('founderBadge.sub')}</p>
                 </div>
               </div>
             </div>
@@ -66,7 +68,7 @@ export const FounderSection = () => {
                 text-gray-900 rounded-2xl px-4 py-3 shadow-xl font-black text-sm text-center leading-tight"
             >
               <MapPin size={14} className="inline mb-0.5 mr-1" />
-              Known &<br />Trusted Locally
+              <span dangerouslySetInnerHTML={{ __html: t('founderSection.knownLocally') }} />
             </motion.div>
 
             {/* Rating badge */}
@@ -96,7 +98,7 @@ export const FounderSection = () => {
               transition={{ duration: 0.5 }}
               className="text-yellow-400 font-bold text-[10px] md:text-xs tracking-[0.3em] uppercase mb-3"
             >
-              Vision & Leadership 🚀
+              {t('founderSection.vision')}
             </motion.p>
 
             <motion.h2
@@ -106,15 +108,15 @@ export const FounderSection = () => {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="text-white font-black text-2xl md:text-3xl lg:text-4xl tracking-tight leading-[1.1] mb-4"
             >
-              Rooted in Tradition.<br />
-              <span className="text-red-500">Committed to Excellence 🏆</span>
+              <span dangerouslySetInnerHTML={{ __html: t('founderSection.rooted') }} />
+              <span className="text-red-500">{t('founderSection.committed')}</span>
             </motion.h2>
 
             {/* Pull quote — word-by-word reveal */}
             <div className="relative mb-5 pl-4 border-l-4 border-red-600">
               <Quote className="text-red-600/40 absolute -top-1 -left-1" size={16} />
               <p className="text-gray-300 text-sm md:text-base leading-relaxed font-medium italic">
-                {quoteWords.map((word, i) => (
+                {quoteWords.map((word: string, i: number) => (
                   <motion.span
                     key={i}
                     initial={{ opacity: 0, filter: 'blur(4px)' }}
@@ -131,7 +133,7 @@ export const FounderSection = () => {
 
             {/* Description — word-by-word reveal */}
             <p className="text-gray-400 text-xs md:text-sm leading-relaxed mb-6">
-              {descWords.map((word, i) => (
+              {descWords.map((word: string, i: number) => (
                 <motion.span
                   key={i}
                   initial={{ opacity: 0, filter: 'blur(4px)' }}
@@ -150,7 +152,7 @@ export const FounderSection = () => {
                 transition={{ duration: 0.4, delay: 0.8 }}
                 className="text-white inline"
               >
-                5,000+ households & businesses 🤝
+                {t('founderSection.desc2')}
               </motion.strong>
               <motion.span
                 initial={{ opacity: 0 }}
@@ -159,7 +161,7 @@ export const FounderSection = () => {
                 transition={{ duration: 0.3, delay: 0.9 }}
                 className="inline"
               >
-                , setting the benchmark for organic quality.
+                {t('founderSection.desc3')}
               </motion.span>
             </p>
 
@@ -194,7 +196,7 @@ export const FounderSection = () => {
                 ))}
               </div>
               <p className="text-gray-400 text-xs font-medium">
-                <span className="text-white font-bold">Preferred Vendor 💼</span> across Krishnagiri &amp; Soolagiri
+                <span className="text-white font-bold">{t('founderSection.vendorLabel')}</span> {t('founderSection.vendorSub')}
               </p>
             </motion.div>
 
@@ -213,7 +215,7 @@ export const FounderSection = () => {
                   shadow-[0_6px_24px_rgba(204,0,0,0.35)] hover:shadow-[0_10px_32px_rgba(204,0,0,0.5)]
                   hover:scale-105 transition-all duration-300"
               >
-                Executive Profile 📄
+                {t('founderSection.ctaProfile')}
               </Link>
               <a
                 href="https://wa.me/916380886374?text=Hello%20Kari%20King%21"
@@ -224,7 +226,7 @@ export const FounderSection = () => {
                   bg-white/5 hover:bg-white/10 transition-all duration-300"
               >
                 <Users size={14} />
-                Connect With Us 🤝
+                {t('founderSection.ctaConnect')}
               </a>
             </motion.div>
           </div>
