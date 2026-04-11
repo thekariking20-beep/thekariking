@@ -12,23 +12,25 @@ export default function Gallery() {
 
   const galleryItems = [
     // Chicken
-    { id: 1, src: '/images/gallery/kozhi.png', category: 'chicken', label: t('gallery.items.i1') },
-    { id: 2, src: '/images/raw_country_chicken.png', category: 'chicken', label: t('gallery.items.i2') },
+    { id: 1, src: '/images/gallery/nattu_kozhili.jpeg', category: 'chicken', label: t('gallery.items.i1') },
+    { id: 2, src: '/images/gallery/chicken.jpeg', category: 'chicken', label: t('gallery.items.i2') },
+    { id: 3, src: '/images/gallery/breast_meat.jpeg', category: 'chicken', label: t('gallery.items.i3') },
+    { id: 4, src: '/images/gallery/chicken_legs.jpeg', category: 'chicken', label: t('gallery.items.i4') },
     // Mutton
-    { id: 3, src: '/images/gallery/mutton.png', category: 'mutton', label: t('gallery.items.i3') },
-    { id: 4, src: '/images/raw_goat_meat.png', category: 'mutton', label: t('gallery.items.i4') },
+    { id: 5, src: '/images/gallery/mutton_boneless.png', category: 'mutton', label: t('gallery.items.i5') },
     // Fish
-    { id: 5, src: '/images/gallery/fish.png', category: 'fish', label: t('gallery.items.i5') },
-    { id: 6, src: '/images/raw_fish_flesh.png', category: 'fish', label: t('gallery.items.i6') },
+    { id: 6, src: '/images/gallery/fish_new.jpeg', category: 'fish', label: t('gallery.items.i6') },
+    { id: 7, src: '/images/gallery/fish1.jpeg', category: 'fish', label: t('gallery.items.i7') },
+    { id: 8, src: '/images/gallery/fish2.jpeg', category: 'fish', label: t('gallery.items.i8') },
     // Crab
-    { id: 7, src: '/images/gallery/crab.png', category: 'crab', label: t('gallery.items.i7') },
-    { id: 8, src: '/images/raw_live_crab.png', category: 'crab', label: t('gallery.items.i8') },
-    // Eggs
-    { id: 9, src: '/images/gallery/eggs.png', category: 'eggs', label: t('gallery.items.i9') },
-    { id: 10, src: '/images/raw_organic_eggs.png', category: 'eggs', label: t('gallery.items.i10') },
+    { id: 9, src: '/images/gallery/crab_new.jpeg', category: 'crab', label: t('gallery.items.i9') },
+    // Eggs (kept one original to preserve category)
+    { id: 10, src: '/images/gallery/eggs.png', category: 'eggs', label: t('gallery.items.i10') },
     // Exotic
-    { id: 11, src: '/images/gallery/rabbit.png', category: 'exotic', label: t('gallery.items.i11') },
-    { id: 12, src: '/images/gallery/quail.png', category: 'exotic', label: t('gallery.items.i12') }
+    { id: 11, src: '/images/gallery/quail_1.jpeg', category: 'exotic', label: t('gallery.items.i11') },
+    { id: 12, src: '/images/gallery/quail_2.jpeg', category: 'exotic', label: t('gallery.items.i12') },
+    { id: 13, src: '/images/gallery/vaan_kozhi.jpeg', category: 'exotic', label: t('gallery.items.i13') },
+    { id: 14, src: '/images/gallery/squid.jpeg', category: 'exotic', label: t('gallery.items.i14') }
   ];
 
   const categoriesMap: { [key: string]: string } = {

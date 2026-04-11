@@ -182,18 +182,20 @@
       "exotic": "Exotic"
     },
     "items": {
-      "i1": "Naatu Kozhi Cuts",
-      "i2": "Country Chicken",
-      "i3": "Naatu Mutton Cuts",
-      "i4": "Premium Goat Meat",
-      "i5": "Fresh Catch Scale Fish",
-      "i6": "Raw Fish Flesh",
-      "i7": "Live Nandu",
-      "i8": "Fresh Wild Crab",
-      "i9": "Naatu Muttai",
-      "i10": "Brown Country Eggs",
-      "i11": "Fresh Rabbit Meat",
-      "i12": "Dressed Kadai (Quail)"
+      "i1": "Farm Fresh Nattu Kozhi",
+      "i2": "Premium Country Chicken",
+      "i3": "Chicken Breast Flesh",
+      "i4": "Chicken Legs",
+      "i5": "Boneless Mutton",
+      "i6": "Fresh Catch Fish",
+      "i7": "Premium Fish Cuts",
+      "i8": "Whole Fresh Fish",
+      "i9": "Live Mud Crab",
+      "i10": "Organic Country Eggs",
+      "i11": "Fresh Quail",
+      "i12": "Quail Meat",
+      "i13": "Turkey Meat",
+      "i14": "Fresh Squid"
     }
   },
   "founder": {
