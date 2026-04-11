@@ -8,7 +8,7 @@ const categories = [
   { id: 3, image: '/images/fish.jpg' },
   { id: 4, image: '/images/crabs.jpg' },
   { id: 5, image: '/images/Egg.jpeg' },
-  { id: 6, image: '/images/fresh_milk.png' },
+  { id: 6, image: '/images/fresh_milk.jpg' },
   { id: 7, image: '/images/kadaknath_chicken_meat.jpg' },
   { id: 8, image: '/images/duck.jpg' },
   { id: 9, image: '/images/quail_eggs.jpg' },

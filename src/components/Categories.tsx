@@ -72,7 +72,7 @@ export const Categories = () => {
       price: '65',
       unit: 'Litre',
       category: 'dairy',
-      image: '/images/fresh_milk.png',
+      image: '/images/fresh_milk.jpg',
     },
     {
       id: '7',
