@@ -3,7 +3,7 @@ import { Phone, Mail, MapPin, Navigation, Clock, ExternalLink } from 'lucide-rea
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-const DIRECTIONS_URL = 'https://www.google.com/maps/dir/?api=1&destination=The+Kari+King+Chinnabatakanapalli+Krishnagiri';
+const DIRECTIONS_URL = 'https://maps.app.goo.gl/VA6vzD7rv5J8nuSWA';
 const MAP_EMBED = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d150000.0!2d78.17!3d12.72!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDQzJzEyLjAiTiA3OMKwMTAnMTIuMCJF!5e0!3m2!1sen!2sin!4v1700000000000';
 
 export default function Contact() {
