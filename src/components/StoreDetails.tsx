@@ -142,7 +142,7 @@ export const StoreDetails = () => {
 
             <div className="flex flex-col sm:flex-row items-center gap-5 pt-1">
               <a 
-                href="https://maps.apple.com/?address=Soolagiri,Tamil%20Nadu%20635117"
+                href="https://maps.app.goo.gl/VA6vzD7rv5J8nuSWA"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-red-700 hover:bg-red-800 text-white font-bold px-6 py-3 rounded-full transition-all shadow-lg hover:shadow-red-900/40 active:scale-95 text-sm"
