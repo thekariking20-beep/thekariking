@@ -25,7 +25,7 @@ export default function Gallery() {
     // Crab
     { id: 9, src: '/images/gallery/crab_new.jpeg', category: 'crab', label: t('gallery.items.i9') },
     // Eggs (kept one original to preserve category)
-    { id: 10, src: '/images/gallery/eggs.png', category: 'eggs', label: t('gallery.items.i10') },
+    { id: 10, src: '/images/gallery/eggs_new.jpg', category: 'eggs', label: t('gallery.items.i10') },
     // Exotic
     { id: 11, src: '/images/gallery/quail_1.jpeg', category: 'exotic', label: t('gallery.items.i11') },
     { id: 12, src: '/images/gallery/quail_2.jpeg', category: 'exotic', label: t('gallery.items.i12') },

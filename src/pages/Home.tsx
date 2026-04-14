@@ -1,5 +1,6 @@
 import { Hero } from '@/components/Hero';
 import { MenuScroll } from '@/components/MenuScroll';
+import { SpicesScroll } from '@/components/SpicesScroll';
 import { WhyChooseUs } from '@/components/WhyChooseUs';
 import { FounderSection } from '@/components/FounderSection';
 import { HowItWorks } from '@/components/HowItWorks';
@@ -28,6 +29,7 @@ export default function Home() {
       />
 
       <MenuScroll />
+      <SpicesScroll />
       <Offers />
       <WhyChooseUs />
       <FounderSection />

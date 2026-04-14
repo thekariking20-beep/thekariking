@@ -72,7 +72,16 @@ export const Categories = () => {
       price: '65',
       unit: 'Litre',
       category: 'dairy',
-      image: '/images/fresh_milk.jpg',
+      image: '/images/goat_milk_new.png',
+    },
+    {
+      id: '10',
+      name: t('categoriesList.p10_name'),
+      tamilName: t('categoriesList.p10_tamil'),
+      price: '80',
+      unit: 'Litre',
+      category: 'dairy',
+      image: '/images/cow_milk_new.png',
     },
     {
       id: '7',
