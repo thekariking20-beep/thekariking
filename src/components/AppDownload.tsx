@@ -2,6 +2,8 @@ import { motion } from 'motion/react';
 import { Apple, Play, Smartphone, CheckCircle2, Star, Menu } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=in.kariking.app';
+
 export const AppDownload = () => {
   const { t } = useTranslation();
 
@@ -45,7 +47,11 @@ export const AppDownload = () => {
               </div>
 
               <div className="flex flex-wrap gap-4 pt-2">
-                <button className="relative bg-white text-brand-dark px-6 py-3 rounded-xl font-black flex items-center gap-3 hover:scale-105 transition-transform active:scale-95 shadow-xl disabled:opacity-80 disabled:cursor-not-allowed">
+                <button
+                  type="button"
+                  disabled
+                  className="relative bg-white text-brand-dark px-6 py-3 rounded-xl font-black flex items-center gap-3 shadow-xl disabled:opacity-80 disabled:cursor-not-allowed"
+                >
                   <div className="absolute -top-3 -right-2 bg-yellow-400 text-black text-[9px] font-black uppercase tracking-widest px-2 py-1 rounded-md shadow-sm border border-yellow-500/20">
                     Coming Soon
                   </div>
@@ -55,16 +61,21 @@ export const AppDownload = () => {
                     <span className="text-base">{t('appDownload.appStore')}</span>
                   </div>
                 </button>
-                <button className="relative bg-white text-brand-dark px-6 py-3 rounded-xl font-black flex items-center gap-3 hover:scale-105 transition-transform active:scale-95 shadow-xl disabled:opacity-80 disabled:cursor-not-allowed">
-                  <div className="absolute -top-3 -right-2 bg-yellow-400 text-black text-[9px] font-black uppercase tracking-widest px-2 py-1 rounded-md shadow-sm border border-yellow-500/20">
-                    Coming Soon
+                <a
+                  href={PLAY_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative bg-white text-brand-dark px-6 py-3 rounded-xl font-black flex items-center gap-3 hover:scale-105 transition-transform active:scale-95 shadow-xl cursor-pointer"
+                >
+                  <div className="absolute -top-3 -right-2 bg-brand-green text-white text-[9px] font-black uppercase tracking-widest px-2 py-1 rounded-md shadow-sm border border-green-700/20">
+                    Available Now
                   </div>
-                  <Play size={22} fill="currentColor" />
-                  <div className="flex flex-col items-start leading-none opacity-50">
-                    <span className="text-[10px] font-bold">Get it on</span>
+                  <Play size={22} fill="currentColor" className="text-brand-green" />
+                  <div className="flex flex-col items-start leading-none">
+                    <span className="text-[10px] font-bold text-gray-600">Download on</span>
                     <span className="text-base">{t('appDownload.playStore')}</span>
                   </div>
-                </button>
+                </a>
               </div>
             </motion.div>
 
@@ -109,9 +120,14 @@ export const AppDownload = () => {
                       </div>
                     </div>
                     {/* Action Button */}
-                    <button className="w-full mt-4 py-2.5 bg-[#007AFF] text-white font-bold text-[13px] rounded-full shadow-[0_4px_14px_rgba(0,122,255,0.3)] hover:bg-blue-600 active:scale-[0.98] transition-all">
-                      GET
-                    </button>
+                    <a
+                      href={PLAY_STORE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full mt-4 py-2.5 bg-[#007AFF] text-white font-bold text-[13px] rounded-full shadow-[0_4px_14px_rgba(0,122,255,0.3)] hover:bg-blue-600 active:scale-[0.98] transition-all flex items-center justify-center"
+                    >
+                      DOWNLOAD
+                    </a>
                   </div>
                   
                   {/* Mock Categories / Screenshots */}
